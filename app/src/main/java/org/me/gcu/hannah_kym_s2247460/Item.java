@@ -10,6 +10,7 @@ public class Item {
     private String destinationLongName;
     private String destinationCode;
     private Double exchangeRate;
+    private String pubDate;
 
 
     // Default constructor
@@ -114,11 +115,20 @@ public class Item {
         this.exchangeRate = exchangeRate;
     }
 
+    public String getPubDate() {
+        return pubDate;
+    }
+    public void setPubDate(String pubDate) {
+        this.pubDate = pubDate;
+        Log.d("Item", String.format("Publication Date set: %s", this.pubDate));
+    }
+
     // toString method for easy representation
     @Override
     public String toString() {
         return "Item{" +
-                "originLongName='" + originLongName + '\'' +
+                "pubDate='" + pubDate + '\'' +
+                ", originLongName='" + originLongName + '\'' +
                 ", originCode='" + originCode + '\'' +
                 ", destinationLongName='" + destinationLongName + '\'' +
                 ", destinationCode='" + destinationCode + '\'' +

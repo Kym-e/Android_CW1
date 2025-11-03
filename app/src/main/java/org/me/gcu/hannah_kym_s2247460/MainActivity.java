@@ -113,14 +113,14 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             parseData(result);
             Log.d("MyTask","Finished parsing");
 
+            // Prepare the parsed result for display
             String parsedResult = "";
             for(Item item : allItems){ //functional programming-style for syntax!
                 parsedResult += item.toString() + "\n";
             }
             Log.d("MyTask","Parsed Result: " + parsedResult);
-            // Now update the TextView to display raw XML data
-            // Probably not the best way to update TextView
-            // but we are just getting started !
+
+            // Update the UI thread with the result
 
             MainActivity.this.runOnUiThread(new Runnable()
             {
@@ -169,7 +169,13 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                         String temp = xpp.nextText();
                         item.setDescription(temp);
                         Log.d("Targeted Parsing", "Description is: " + temp);
+
+                    } else if (xpp.getName().equalsIgnoreCase("pubDate") && insideItem) {
+                        String temp = xpp.nextText();
+                        item.setPubDate(temp);
+                        Log.d("Targeted Parsing", "Publication Date is: " + temp);
                     }
+
 
                 } else if(eventType == XmlPullParser.END_TAG) {
                     Log.d("Parsing","*** End tag "+xpp.getName());

@@ -30,6 +30,7 @@ import java.io.InputStreamReader;
 import java.io.StringReader;
 import java.net.URL;
 import java.net.URLConnection;
+import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity implements OnClickListener {
     private TextView rawDataDisplay;
@@ -37,6 +38,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
     private String result;
     private String url1="";
     private String urlSource="https://www.fx-exchange.com/gbp/rss.xml";
+    private ArrayList<Item> allItems;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -102,11 +104,20 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             //Clean up any trailing garbage at the end of the file
             i = result.indexOf("</rss>"); //final tag
             result = result.substring(0, i + 6);
+            Log.d("MyTask","Finished downloading");
 
-            // At this point you have the raw XML data in the result variable
+            // Initialise the array list to contain Item objects
+            allItems = new ArrayList<>();
 
+            // Now parse the data
             parseData(result);
+            Log.d("MyTask","Finished parsing");
 
+            String parsedResult = "";
+            for(Item item : allItems){ //functional programming-style for syntax!
+                parsedResult += item.toString() + "\n";
+            }
+            Log.d("MyTask","Parsed Result: " + parsedResult);
             // Now update the TextView to display raw XML data
             // Probably not the best way to update TextView
             // but we are just getting started !
@@ -115,8 +126,8 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             {
                 public void run() {
                     Log.d("UI thread", "I am the UI thread");
-                    rawDataDisplay.setText(result);
-
+//                    rawDataDisplay.setText(result);
+                    rawDataDisplay.setText(allItems.toString());
                 }
             });
         }
@@ -165,6 +176,8 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 
                     if (xpp.getName().equalsIgnoreCase("item")) {
                         Log.d("Targeted Parsing","End of an item");
+                        // Add the current item to the list
+                        allItems.add(item);
                         insideItem = false;
                     }
 

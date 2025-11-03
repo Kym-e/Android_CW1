@@ -10,7 +10,6 @@
 // Programme of Study   Graduate Apprentice BSc/BSc(Hons) Software Development
 //
 
-// UPDATE THE PACKAGE NAME to include your Student Identifier
 package org.me.gcu.hannah_kym_s2247460;
 
 import android.os.Bundle;
@@ -119,9 +118,10 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             } catch (XmlPullParserException e) {
                 Log.e("Parsing","EXCEPTION" + e);
                 //throw new RuntimeException(e);
-            } catch (IOException e) {
-                Log.e("Parsing","I/O EXCEPTION" + e);
-                //throw new RuntimeException(e);
+//            } catch (IOException e) {
+//                Log.e("Parsing","I/O EXCEPTION" + e);
+//                //throw new RuntimeException(e);
+
             }
 
 

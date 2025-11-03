@@ -10,7 +10,7 @@ public class Item {
     private String destinationLongName;
     private String destinationCode;
     private Double exchangeRate;
-    private String currencyName;
+
 
     // Default constructor
     public Item() {}
@@ -71,21 +71,8 @@ public class Item {
             this.exchangeRate = Double.parseDouble(rateAndCurrency[0].trim());
             Log.d("Item", String.format("Exchange Rate: %f", this.exchangeRate));
 
-            for (int i = 1; i < rateAndCurrency.length; i++) {
-                Log.d("Item", String.format("Currency Part %d: %s", i, rateAndCurrency[i].trim()));
-
-                this.currencyName += rateAndCurrency[i] + " ";  // Something here is causing a leading "null" to appear in currencyName
-                Log.d("Item", String.format("Currency Name so far: %s", this.currencyName));
-            }
-
-            // TODO: Fix leading "null" issue in currencyName
-            // A temporary workaround is to remove the first four characters
-            this.currencyName = this.currencyName.substring(4).trim(); // Remove leading spaces
-            Log.d("Item", String.format("Currency Name: %s", this.currencyName));
-
         } catch (Exception e) {
             this.exchangeRate = 0.0;
-            this.currencyName = "";
             Log.e("Item", "Error parsing exchange rate from description.  Setting default values.");
         }
     }

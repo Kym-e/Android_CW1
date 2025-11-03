@@ -103,6 +103,9 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             i = result.indexOf("</rss>"); //final tag
             result = result.substring(0, i + 6);
 
+            // At this point you have the raw XML data in the result variable
+
+            // Create an Item object to hold the parsed data
             Item item = null;
 
             // Now that you have the xml data into result, you can parse it
@@ -123,6 +126,8 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                         if (xpp.getName().equalsIgnoreCase("item")) {
                             Log.d("Targeted Parsing","Start of an item");
                             insideItem = true;
+
+                            // Create a new Item object
                             item = new Item();
 
                         } else if (xpp.getName().equalsIgnoreCase("title") && insideItem) {
@@ -152,13 +157,12 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 
             } catch (XmlPullParserException e) {
                 Log.e("Parsing","EXCEPTION" + e);
-                //throw new RuntimeException(e);
+                throw new RuntimeException(e);
             } catch (IOException e) {
                 Log.e("Parsing","I/O EXCEPTION" + e);
-                //throw new RuntimeException(e);
+                throw new RuntimeException(e);
 
             }
-
 
             // Now update the TextView to display raw XML data
             // Probably not the best way to update TextView
@@ -169,6 +173,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                 public void run() {
                     Log.d("UI thread", "I am the UI thread");
                     rawDataDisplay.setText(result);
+
                 }
             });
         }

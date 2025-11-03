@@ -127,7 +127,19 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                 public void run() {
                     Log.d("UI thread", "I am the UI thread");
 //                    rawDataDisplay.setText(result);
-                    rawDataDisplay.setText(allItems.toString());
+//                    rawDataDisplay.setText(allItems.toString());
+
+                    for (Item item : allItems) {
+                        Log.d("UI thread", item.toString());
+
+                        //display each item in the TextView
+                        rawDataDisplay.append(item.getOriginLongName() + "\n");
+                        rawDataDisplay.append(item.getOriginCode() + "\n");
+                        rawDataDisplay.append(item.getDestinationLongName() + "\n");
+                        rawDataDisplay.append(item.getDestinationCode() + "\n");
+                        rawDataDisplay.append(item.getExchangeRate().toString() + "\n");
+                        rawDataDisplay.append(item.getPubDate() + "\n\n");
+                    }
                 }
             });
         }

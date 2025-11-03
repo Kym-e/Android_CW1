@@ -105,64 +105,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 
             // At this point you have the raw XML data in the result variable
 
-            // Create an Item object to hold the parsed data
-            Item item = null;
-
-            // Now that you have the xml data into result, you can parse it
-            try {
-                XmlPullParserFactory factory =
-                        XmlPullParserFactory.newInstance();
-                factory.setNamespaceAware(true);
-                XmlPullParser xpp = factory.newPullParser();
-                xpp.setInput( new StringReader( result ) );
-
-                boolean insideItem = false; //flag indicating when the parser is traversing an item
-
-                int eventType = xpp.getEventType();
-                while (eventType != XmlPullParser.END_DOCUMENT) {
-                    if(eventType == XmlPullParser.START_TAG) {
-                        Log.d("Parsing","*** Start tag "+xpp.getName());
-                        
-                        if (xpp.getName().equalsIgnoreCase("item")) {
-                            Log.d("Targeted Parsing","Start of an item");
-                            insideItem = true;
-
-                            // Create a new Item object
-                            item = new Item();
-
-                        } else if (xpp.getName().equalsIgnoreCase("title") && insideItem) {
-                            String temp = xpp.nextText();
-                            item.setTitle(temp);
-                            Log.d("Targeted Parsing", "Title is: " + temp);
-
-                        } else if (xpp.getName().equalsIgnoreCase("description") && insideItem) {
-                            String temp = xpp.nextText();
-                            item.setDescription(temp);
-                            Log.d("Targeted Parsing", "Description is: " + temp);
-                        }
-
-                    } else if(eventType == XmlPullParser.END_TAG) {
-                        Log.d("Parsing","*** End tag "+xpp.getName());
-
-                        if (xpp.getName().equalsIgnoreCase("item")) {
-                            Log.d("Targeted Parsing","End of an item");
-                            insideItem = false;
-                        }
-
-                    } else if(eventType == XmlPullParser.TEXT) {
-                        Log.d("Parsing","Text "+xpp.getText());
-                    }
-                    eventType = xpp.next();
-                }
-
-            } catch (XmlPullParserException e) {
-                Log.e("Parsing","EXCEPTION" + e);
-                throw new RuntimeException(e);
-            } catch (IOException e) {
-                Log.e("Parsing","I/O EXCEPTION" + e);
-                throw new RuntimeException(e);
-
-            }
+            parseData(result);
 
             // Now update the TextView to display raw XML data
             // Probably not the best way to update TextView
@@ -178,6 +121,67 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             });
         }
 
+    }
+
+    private void parseData(String result) {
+        // Create an Item object to hold the parsed data
+        Item item = null;
+
+        // Now that you have the xml data into result, you can parse it
+        try {
+            XmlPullParserFactory factory =
+                    XmlPullParserFactory.newInstance();
+            factory.setNamespaceAware(true);
+            XmlPullParser xpp = factory.newPullParser();
+            xpp.setInput( new StringReader( result ) );
+
+            boolean insideItem = false; //flag indicating when the parser is traversing an item
+
+            int eventType = xpp.getEventType();
+            while (eventType != XmlPullParser.END_DOCUMENT) {
+                if(eventType == XmlPullParser.START_TAG) {
+                    Log.d("Parsing","*** Start tag "+xpp.getName());
+
+                    if (xpp.getName().equalsIgnoreCase("item")) {
+                        Log.d("Targeted Parsing","Start of an item");
+                        insideItem = true;
+
+                        // Create a new Item object
+                        item = new Item();
+
+                    } else if (xpp.getName().equalsIgnoreCase("title") && insideItem) {
+                        String temp = xpp.nextText();
+                        item.setTitle(temp);
+                        Log.d("Targeted Parsing", "Title is: " + temp);
+
+                    } else if (xpp.getName().equalsIgnoreCase("description") && insideItem) {
+                        String temp = xpp.nextText();
+                        item.setDescription(temp);
+                        Log.d("Targeted Parsing", "Description is: " + temp);
+                    }
+
+                } else if(eventType == XmlPullParser.END_TAG) {
+                    Log.d("Parsing","*** End tag "+xpp.getName());
+
+                    if (xpp.getName().equalsIgnoreCase("item")) {
+                        Log.d("Targeted Parsing","End of an item");
+                        insideItem = false;
+                    }
+
+                } else if(eventType == XmlPullParser.TEXT) {
+                    Log.d("Parsing","Text "+xpp.getText());
+                }
+                eventType = xpp.next();
+            }
+
+        } catch (XmlPullParserException e) {
+            Log.e("Parsing","EXCEPTION" + e);
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            Log.e("Parsing","I/O EXCEPTION" + e);
+            throw new RuntimeException(e);
+
+        }
     }
 
 }

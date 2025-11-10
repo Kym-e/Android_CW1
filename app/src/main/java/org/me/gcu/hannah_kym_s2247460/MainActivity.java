@@ -143,6 +143,11 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                     spinner.setVisibility(View.GONE); //hide the spinner when the task is done
                     rawDataDisplay.append("Exchange Rates for British Pound Sterling (GBP):\n\n");
 
+                    // display 1 of the pubDate from the feed
+                    if (!allItems.isEmpty()) {
+                        rawDataDisplay.append("Rates published on: " + allItems.get(0).getPubDate() + "\n\n");
+                    }
+
                     for (Item item : allItems) {
                         Log.d("UI thread", item.toString());
 

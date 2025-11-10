@@ -139,19 +139,17 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             {
                 public void run() {
                     Log.d("UI thread", "I am the UI thread");
-//                    rawDataDisplay.setText(result);
-//                    rawDataDisplay.setText(allItems.toString());
+
+                    spinner.setVisibility(View.GONE); //hide the spinner when the task is done
+                    rawDataDisplay.append("Exchange Rates for British Pound Sterling (GBP):\n\n");
 
                     for (Item item : allItems) {
                         Log.d("UI thread", item.toString());
 
                         //display each item in the TextView
-                        rawDataDisplay.append(item.getOriginLongName() + "\n");
-                        rawDataDisplay.append(item.getOriginCode() + "\n");
-                        rawDataDisplay.append(item.getDestinationLongName() + "\n");
-                        rawDataDisplay.append(item.getDestinationCode() + "\n");
-                        rawDataDisplay.append(item.getExchangeRate().toString() + "\n");
-                        rawDataDisplay.append(item.getPubDate() + "\n\n");
+                        rawDataDisplay.append(item.getDestinationLongName() + " (" + item.getDestinationCode() + ") " +  "\n");
+                        rawDataDisplay.append("1 GBP = " + item.getExchangeRate().toString() + " " + item.getDestinationCode() + "\n");
+                        rawDataDisplay.append("\n");
                     }
                 }
             });

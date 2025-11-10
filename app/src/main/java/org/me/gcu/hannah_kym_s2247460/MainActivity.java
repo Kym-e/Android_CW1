@@ -46,6 +46,8 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
     private ArrayList<Item> allItems;
     private ProgressBar spinner;  //declare the progress bar as spinner
 
+    private static final String MYTASK = "MyTask";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -93,11 +95,11 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             String inputLine = "";
 
 
-            Log.d("MyTask","in run");
+            Log.d(MYTASK,"in run");
 
             try
             {
-                Log.d("MyTask","in try");
+                Log.d(MYTASK,"in try");
                 aurl = new URL(url);
                 yc = aurl.openConnection();
                 in = new BufferedReader(new InputStreamReader(yc.getInputStream()));
@@ -107,7 +109,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                 in.close();
             }
             catch (IOException ae) {
-                Log.e("MyTask", "ioexception");
+                Log.e(MYTASK, "ioexception");
             }
 
             //Clean up any leading garbage characters
@@ -117,21 +119,21 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             //Clean up any trailing garbage at the end of the file
             i = result.indexOf("</rss>"); //final tag
             result = result.substring(0, i + 6);
-            Log.d("MyTask","Finished downloading");
+            Log.d(MYTASK,"Finished downloading");
 
             // Initialise the array list to contain Item objects
             allItems = new ArrayList<>();
 
             // Now parse the data
             parseData(result);
-            Log.d("MyTask","Finished parsing");
+            Log.d(MYTASK,"Finished parsing");
 
             // Prepare the parsed result for display
             String parsedResult = "";
             for(Item item : allItems){ //functional programming-style for syntax!
                 parsedResult += item.toString() + "\n";
             }
-            Log.d("MyTask","Parsed Result: " + parsedResult);
+            Log.d(MYTASK,"Parsed Result: " + parsedResult);
 
             // Update the UI thread with the result
 

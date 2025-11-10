@@ -49,7 +49,10 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
     private ProgressBar spinner;  //declare the progress bar as spinner
 
     private static final String MYTASK = "MyTask";
-    public static final String PARSING = "Parsing";
+    private static final String PARSING = "Parsing";
+
+    private static final String TARGETED_PARSING = "Targeted Parsing";
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -192,7 +195,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                     Log.d(PARSING,"*** Start tag "+xpp.getName());
 
                     if (xpp.getName().equalsIgnoreCase("item")) {
-                        Log.d("Targeted Parsing","Start of an item");
+                        Log.d(TARGETED_PARSING,"Start of an item");
                         insideItem = true;
 
                         // Create a new Item object
@@ -201,17 +204,17 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                     } else if (xpp.getName().equalsIgnoreCase("title") && insideItem) {
                         String temp = xpp.nextText();
                         item.setTitle(temp);
-                        Log.d("Targeted Parsing", "Title is: " + temp);
+                        Log.d(TARGETED_PARSING, "Title is: " + temp);
 
                     } else if (xpp.getName().equalsIgnoreCase("description") && insideItem) {
                         String temp = xpp.nextText();
                         item.setDescription(temp);
-                        Log.d("Targeted Parsing", "Description is: " + temp);
+                        Log.d(TARGETED_PARSING, "Description is: " + temp);
 
                     } else if (xpp.getName().equalsIgnoreCase("pubDate") && insideItem) {
                         String temp = xpp.nextText();
                         item.setPubDate(temp);
-                        Log.d("Targeted Parsing", "Publication Date is: " + temp);
+                        Log.d(TARGETED_PARSING, "Publication Date is: " + temp);
                     }
 
 
@@ -219,7 +222,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                     Log.d(PARSING,"*** End tag "+xpp.getName());
 
                     if (xpp.getName().equalsIgnoreCase("item")) {
-                        Log.d("Targeted Parsing","End of an item");
+                        Log.d(TARGETED_PARSING,"End of an item");
                         // Add the current item to the list
                         allItems.add(item);
                         insideItem = false;

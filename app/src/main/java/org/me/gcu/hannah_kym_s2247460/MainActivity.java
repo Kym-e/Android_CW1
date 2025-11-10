@@ -10,6 +10,9 @@
 // Programme of Study   Graduate Apprentice BSc/BSc(Hons) Software Development
 //
 
+// Sources used:
+//   - Loading spinner: https://www.tutorialspoint.com/android/android_loading_spinner.htm
+
 package org.me.gcu.hannah_kym_s2247460;
 
 import android.os.Bundle;
@@ -18,6 +21,8 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.view.View.OnClickListener;
+import android.widget.ProgressBar;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import org.xmlpull.v1.XmlPullParser;
@@ -39,6 +44,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
     private String url1="";
     private String urlSource="https://www.fx-exchange.com/gbp/rss.xml";
     private ArrayList<Item> allItems;
+    private ProgressBar spinner;  //declare the progress bar as spinner
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,15 +52,22 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
         setContentView(R.layout.activity_main);
         // Set up the raw links to the graphical components
         rawDataDisplay = (TextView)findViewById(R.id.rawDataDisplay);
+
+        // Set up the button
         startButton = (Button)findViewById(R.id.startButton);
         startButton.setOnClickListener(this);
 
         // More Code goes here
 
+        // Set up the spinner
+        spinner= findViewById(R.id.progressBar);
+        spinner.setVisibility(View.GONE);
+
     }
 
     public void onClick(View aview)
     {
+        spinner.setVisibility(View.VISIBLE);
         startProgress();
     }
 

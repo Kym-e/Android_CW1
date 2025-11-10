@@ -14,7 +14,16 @@ public class Item {
 
 
     // Default constructor
-    public Item() {}
+    public Item() {
+        this.title = "";
+        this.description = "";
+        this.originLongName = "";
+        this.originCode = "";
+        this.destinationLongName = "";
+        this.destinationCode = "";
+        this.exchangeRate = 0.0;
+        this.pubDate = "";
+    }
 
     // Getters and Setters
     public String getTitle() {

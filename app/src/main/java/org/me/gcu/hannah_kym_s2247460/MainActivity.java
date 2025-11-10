@@ -49,6 +49,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
     private ProgressBar spinner;  //declare the progress bar as spinner
 
     private static final String MYTASK = "MyTask";
+    public static final String PARSING = "Parsing";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -188,7 +189,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             int eventType = xpp.getEventType();
             while (eventType != XmlPullParser.END_DOCUMENT) {
                 if(eventType == XmlPullParser.START_TAG) {
-                    Log.d("Parsing","*** Start tag "+xpp.getName());
+                    Log.d(PARSING,"*** Start tag "+xpp.getName());
 
                     if (xpp.getName().equalsIgnoreCase("item")) {
                         Log.d("Targeted Parsing","Start of an item");
@@ -215,7 +216,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 
 
                 } else if(eventType == XmlPullParser.END_TAG) {
-                    Log.d("Parsing","*** End tag "+xpp.getName());
+                    Log.d(PARSING,"*** End tag "+xpp.getName());
 
                     if (xpp.getName().equalsIgnoreCase("item")) {
                         Log.d("Targeted Parsing","End of an item");
@@ -225,16 +226,16 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                     }
 
                 } else if(eventType == XmlPullParser.TEXT) {
-                    Log.d("Parsing","Text "+xpp.getText());
+                    Log.d(PARSING,"Text "+xpp.getText());
                 }
                 eventType = xpp.next();
             }
 
         } catch (XmlPullParserException e) {
-            Log.e("Parsing","EXCEPTION" + e);
+            Log.e(PARSING,"EXCEPTION" + e);
             throw new RuntimeException(e);
         } catch (IOException e) {
-            Log.e("Parsing","I/O EXCEPTION" + e);
+            Log.e(PARSING,"I/O EXCEPTION" + e);
             throw new RuntimeException(e);
 
         }

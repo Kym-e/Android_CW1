@@ -12,6 +12,8 @@
 
 // Sources used:
 //   - Loading spinner: https://www.tutorialspoint.com/android/android_loading_spinner.htm
+//   - String Builder: https://sonarcloud.io/organizations/kym-e/rules?open=java%3AS1643&rule_key=java%3AS1643
+
 
 package org.me.gcu.hannah_kym_s2247460;
 
@@ -103,9 +105,12 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                 aurl = new URL(url);
                 yc = aurl.openConnection();
                 in = new BufferedReader(new InputStreamReader(yc.getInputStream()));
+
+                StringBuilder bld = new StringBuilder();
                 while ((inputLine = in.readLine()) != null){
-                    result = result + inputLine;
+                    bld.append(inputLine);
                 }
+                result = bld.toString();
                 in.close();
             }
             catch (IOException ae) {
@@ -129,10 +134,12 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             Log.d(MYTASK,"Finished parsing");
 
             // Prepare the parsed result for display
-            String parsedResult = "";
+            StringBuilder parsedResultString = new StringBuilder();
             for(Item item : allItems){ //functional programming-style for syntax!
-                parsedResult += item.toString() + "\n";
+                parsedResultString.append(item.toString()).append("\n");
             }
+            String parsedResult = parsedResultString.toString();
+
             Log.d(MYTASK,"Parsed Result: " + parsedResult);
 
             // Update the UI thread with the result

@@ -25,6 +25,10 @@ import android.widget.TextView;
 import android.view.View.OnClickListener;
 import android.widget.ProgressBar;
 
+import android.app.Fragment;
+import android.app.FragmentManager;
+import android.app.FragmentTransaction;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import org.xmlpull.v1.XmlPullParser;
@@ -40,43 +44,67 @@ import java.net.URLConnection;
 import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity implements OnClickListener {
-    private TextView rawDataDisplay;
+    private TextView allDataDisplay;
     private Button startButton;
     private String result;
     private String url1="";
     private String urlSource="https://www.fx-exchange.com/gbp/rss.xml";
     private ArrayList<Item> allItems;
+
+    // Declare the progress bar
     private ProgressBar spinner;  //declare the progress bar as spinner
 
+    // Tag strings for logging
     private static final String MYTASK = "MyTask";
     private static final String PARSING = "Parsing";
 
     private static final String TARGETED_PARSING = "Targeted Parsing";
+
+    private Fragment allRatesFragment;
+    private Fragment fr;
 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        // Set up the raw links to the graphical components
-        rawDataDisplay = (TextView)findViewById(R.id.rawDataDisplay);
 
         // Set up the button
         startButton = (Button)findViewById(R.id.startButton);
         startButton.setOnClickListener(this);
 
-        // More Code goes here
-
         // Set up the spinner
         spinner= findViewById(R.id.progressBar);
         spinner.setVisibility(View.GONE);
+
+        // Set up the fragment to display all rates
+        allRatesFragment = new FragmentAllData();
+
+        // Load the fragment into the activity
+        fr = allRatesFragment;
+
+        FragmentManager manager = getFragmentManager();
+        FragmentTransaction transaction = manager.beginTransaction();
+        transaction.replace(R.id.fragment, fr);
+        transaction.commit();
 
     }
 
     public void onClick(View aview)
     {
-        spinner.setVisibility(View.VISIBLE);
-        startProgress();
+
+        if (aview == startButton)
+        {
+            fr = allRatesFragment;
+            Log.e("MyTag","Fragment 1 Start Button selected");
+            spinner.setVisibility(View.VISIBLE); //show the spinner when the task starts
+            startProgress();
+        }
+
+        FragmentManager manager = getFragmentManager();
+        FragmentTransaction transaction = manager.beginTransaction();
+        transaction.replace(R.id.fragment,fr);
+        transaction.commit();
     }
 
     public void startProgress()
@@ -154,21 +182,27 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                     Log.d("UI thread", "I am the UI thread");
 
                     spinner.setVisibility(View.GONE); //hide the spinner when the task is done
-                    rawDataDisplay.append("Exchange Rates for British Pound Sterling (GBP):\n\n");
+
+                    // update the fragment's TextView with a 'success' message
+                    allDataDisplay = (TextView)findViewById(R.id.allDataDisplay);
+//                    allDataDisplay.append(" SUCCESS!");
+                    allDataDisplay.append("Exchange Rates for British Pound Sterling (GBP):\n\n");
 
                     // display 1 of the pubDate from the feed
                     if (!allItems.isEmpty()) {
-                        rawDataDisplay.append("Rates published on: " + allItems.get(0).getPubDate() + "\n\n");
+                        allDataDisplay.append("Rates published on: " + allItems.get(0).getPubDate() + "\n\n");
                     }
 
                     for (Item item : allItems) {
                         Log.d("UI thread", item.toString());
 
                         //display each item in the TextView
-                        rawDataDisplay.append(item.getDestinationLongName() + " (" + item.getDestinationCode() + ") " +  "\n");
-                        rawDataDisplay.append("1 GBP = " + item.getExchangeRate().toString() + " " + item.getDestinationCode() + "\n");
-                        rawDataDisplay.append("\n");
+                        allDataDisplay.append(item.getDestinationLongName() + " (" + item.getDestinationCode() + ") " +  "\n");
+                        allDataDisplay.append("1 GBP = " + item.getExchangeRate().toString() + " " + item.getDestinationCode() + "\n");
+                        allDataDisplay.append("\n");
                     }
+
+
                 }
             });
         }

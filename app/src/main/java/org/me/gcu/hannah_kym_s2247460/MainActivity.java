@@ -46,6 +46,7 @@ import java.util.ArrayList;
 public class MainActivity extends AppCompatActivity implements OnClickListener {
     private TextView allDataDisplay;
     private Button startButton;
+    private Button searchButton;
     private String result;
     private String url1="";
     private String urlSource="https://www.fx-exchange.com/gbp/rss.xml";
@@ -60,7 +61,9 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 
     private static final String TARGETED_PARSING = "Targeted Parsing";
 
+    // Fragments
     private Fragment allRatesFragment;
+    private Fragment searchRatesFragment;
     private Fragment fr;
 
 
@@ -73,12 +76,19 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
         startButton = (Button)findViewById(R.id.startButton);
         startButton.setOnClickListener(this);
 
+        // Set up the search button
+        searchButton = (Button)findViewById(R.id.searchButton);
+        searchButton.setOnClickListener(this);
+
         // Set up the spinner
         spinner= findViewById(R.id.progressBar);
         spinner.setVisibility(View.GONE);
 
         // Set up the fragment to display all rates
         allRatesFragment = new FragmentAllData();
+
+        // Set up the fragment to search rates
+        searchRatesFragment = new FragmentSearchData();
 
         // Load the fragment into the activity
         fr = allRatesFragment;
@@ -90,6 +100,8 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 
     }
 
+
+
     public void onClick(View aview)
     {
 
@@ -99,6 +111,9 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             Log.e("MyTag","Fragment 1 Start Button selected");
             spinner.setVisibility(View.VISIBLE); //show the spinner when the task starts
             startProgress();
+        } else if (aview == searchButton) {
+            fr = searchRatesFragment;
+            Log.e("MyTag","Fragment 2 Search Button selected");
         }
 
         FragmentManager manager = getFragmentManager();

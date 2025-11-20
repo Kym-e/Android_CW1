@@ -18,6 +18,12 @@
             android:layout_height="wrap_content"
             android:text="Exchange Rates"
             />
+        <Button
+            android:id="@+id/searchButton"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:text="Search for Exchange Rates"
+            />
 
         <!-- Progress Bar: spinner -->
         <ProgressBar

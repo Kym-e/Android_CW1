@@ -20,10 +20,16 @@ package org.me.gcu.hannah_kym_s2247460;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.ListView;
 import android.widget.TextView;
 import android.view.View.OnClickListener;
 import android.widget.ProgressBar;
+import android.widget.AdapterView;
+import android.widget.ListView;
+import android.widget.ArrayAdapter;
+import android.widget.AdapterView;
 
 import android.app.Fragment;
 import android.app.FragmentManager;
@@ -51,6 +57,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
     private String url1="";
     private String urlSource="https://www.fx-exchange.com/gbp/rss.xml";
     private ArrayList<Item> allItems;
+    private ListView listView;
 
     // Declare the progress bar
     private ProgressBar spinner;  //declare the progress bar as spinner
@@ -58,6 +65,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
     // Tag strings for logging
     private static final String MYTASK = "MyTask";
     private static final String PARSING = "Parsing";
+    private static final String MYSEARCHTASK = "MySearchTask";
 
     private static final String TARGETED_PARSING = "Targeted Parsing";
 
@@ -110,16 +118,26 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             fr = allRatesFragment;
             Log.e("MyTag","Fragment 1 Start Button selected");
             spinner.setVisibility(View.VISIBLE); //show the spinner when the task starts
+            FragmentManager manager = getFragmentManager();
+            FragmentTransaction transaction = manager.beginTransaction();
+            transaction.replace(R.id.fragment,fr);
+            transaction.commit();
             startProgress();
         } else if (aview == searchButton) {
             fr = searchRatesFragment;
             Log.e("MyTag","Fragment 2 Search Button selected");
+
+            spinner.setVisibility(View.VISIBLE); //show the spinner when the task starts
+
+            FragmentManager manager = getFragmentManager();
+            FragmentTransaction transaction = manager.beginTransaction();
+            transaction.replace(R.id.fragment,fr);
+            transaction.commit();
+
+            startSearchProgress();
         }
 
-        FragmentManager manager = getFragmentManager();
-        FragmentTransaction transaction = manager.beginTransaction();
-        transaction.replace(R.id.fragment,fr);
-        transaction.commit();
+
     }
 
     public void startProgress()
@@ -128,8 +146,14 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
         new Thread(new Task(urlSource)).start();
     } //
 
+    public void startSearchProgress()
+    {
+        new Thread(new SearchTask(urlSource)).start();
+    }
+
     // Need separate thread to access the internet resource over network
     // Other neater solutions should be adopted in later iterations.
+
     private class Task implements Runnable
     {
         private String url;
@@ -217,6 +241,100 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                         allDataDisplay.append("\n");
                     }
 
+
+                }
+            });
+        }
+
+    }
+
+
+    private class SearchTask implements Runnable
+    {
+        private String url;
+        public SearchTask(String aurl){
+            url = aurl;
+        }
+        @Override
+        public void run(){
+            URL aurl;
+            URLConnection yc;
+            BufferedReader in = null;
+            String inputLine = "";
+
+
+            Log.d(MYSEARCHTASK,"in run");
+
+            try
+            {
+                Log.d(MYSEARCHTASK,"in try");
+                aurl = new URL(url);
+                yc = aurl.openConnection();
+                in = new BufferedReader(new InputStreamReader(yc.getInputStream()));
+
+                StringBuilder bld = new StringBuilder();
+                while ((inputLine = in.readLine()) != null){
+                    bld.append(inputLine);
+                }
+                result = bld.toString();
+                in.close();
+            }
+            catch (IOException ae) {
+                Log.e(MYSEARCHTASK, "ioexception");
+            }
+
+            //Clean up any leading garbage characters
+            int i = result.indexOf("<?"); //initial tag
+            result = result.substring(i);
+
+            //Clean up any trailing garbage at the end of the file
+            i = result.indexOf("</rss>"); //final tag
+            result = result.substring(0, i + 6);
+            Log.d(MYSEARCHTASK,"Finished downloading");
+
+            // Initialise the array list to contain Item objects
+            allItems = new ArrayList<>();
+
+            // Now parse the data
+            parseData(result);
+            Log.d(MYSEARCHTASK,"Finished parsing");
+
+            //Prepare data for the list view
+            ArrayList<String> listData = new ArrayList<>();
+            for(Item item : allItems){ //functional programming-style for syntax!
+                Log.d(MYSEARCHTASK,"Item: " + item.toString());
+                listData.add(item.getDestinationLongName() + " (" + item.getDestinationCode() + ") - 1 GBP = " + item.getExchangeRate().toString() + " " + item.getDestinationCode());
+            }
+
+            // Update the UI thread with the result
+
+            MainActivity.this.runOnUiThread(new Runnable()
+            {
+                public void run() {
+                    Log.d("UI thread", "I am the UI thread");
+
+                    spinner.setVisibility(View.GONE); //hide the spinner when the task is done
+
+                    // Set up the list view
+                    // https://www.geeksforgeeks.org/android/android-listview-in-java-with-example/
+                    listView = findViewById(R.id.listViewSearchData);
+
+//                    arr = new ArrayAdapter<>(MainActivity.this, R.layout.dropdown_item, listItems);
+//                    listView.setAdapter(arr);
+//                    String tutorials[] = { "Algorithms",
+//                            "Data Structures",
+//                            "Languages",
+//                            "Interview Corner",
+//                            "GATE",
+//                            "ISRO CS",
+//                            "UGC NET CS",
+//                            "CS Subjects",
+//                            "Web Technologies" };
+
+                    ArrayAdapter<String> arr;
+
+                    arr = new ArrayAdapter<>(MainActivity.this, R.layout.dropdown_item, listData);
+                    listView.setAdapter(arr);
 
                 }
             });

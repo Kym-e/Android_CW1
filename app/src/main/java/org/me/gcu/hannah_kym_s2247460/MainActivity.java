@@ -23,6 +23,7 @@ import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
+import android.widget.SearchView;
 import android.widget.TextView;
 import android.view.View.OnClickListener;
 import android.widget.ProgressBar;
@@ -79,6 +80,9 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+//        // Initialize search widgets
+//        initSearchWidgets();
 
         // Set up the button
         startButton = (Button)findViewById(R.id.startButton);
@@ -318,28 +322,57 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                     // Set up the list view
                     // https://www.geeksforgeeks.org/android/android-listview-in-java-with-example/
                     listView = findViewById(R.id.listViewSearchData);
-
-//                    arr = new ArrayAdapter<>(MainActivity.this, R.layout.dropdown_item, listItems);
-//                    listView.setAdapter(arr);
-//                    String tutorials[] = { "Algorithms",
-//                            "Data Structures",
-//                            "Languages",
-//                            "Interview Corner",
-//                            "GATE",
-//                            "ISRO CS",
-//                            "UGC NET CS",
-//                            "CS Subjects",
-//                            "Web Technologies" };
-
                     ArrayAdapter<String> arr;
 
                     arr = new ArrayAdapter<>(MainActivity.this, R.layout.dropdown_item, listData);
                     listView.setAdapter(arr);
 
+                    // Initialize search widgets
+                    initSearchWidgets();
+
+                    // https://stackoverflow.com/questions/9833834/android-listview-only-show-the-first-result
                 }
             });
         }
 
+    }
+
+    private void initSearchWidgets(){
+        SearchView searchView = (SearchView) findViewById(R.id.SearchView);
+
+        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {;
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                // Perform the final search
+                Log.d(MYSEARCHTASK, "Search submitted: " + query);
+                return false;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                // Filter as you type
+
+                // https://www.youtube.com/watch?v=M73Vec1oieM
+                Log.d(MYSEARCHTASK, "Search text changed: " + newText);
+                ArrayList<Item> filteredItems = new ArrayList<Item>();
+                for (Item item : allItems) {
+                    if (item.getDestinationLongName().toLowerCase().contains(newText.toLowerCase()) ||
+                        item.getDestinationCode().toLowerCase().contains(newText.toLowerCase())) {
+                        filteredItems.add(item);
+                    }
+                }
+                // Update the list view with filtered items
+                ArrayList<String> listData = new ArrayList<>();
+                for(Item item : filteredItems){
+                    Log.d(MYSEARCHTASK,"Filtered Item: " + item.toString());
+                    listData.add(item.getDestinationLongName() + " (" + item.getDestinationCode() + ") - 1 GBP = " + item.getExchangeRate().toString() + " " + item.getDestinationCode());
+                }
+                ArrayAdapter<String> arr;
+                arr = new ArrayAdapter<>(MainActivity.this, R.layout.dropdown_item, listData);
+                listView.setAdapter(arr);
+                return false;
+            }
+        });
     }
 
     private void parseData(String result) {

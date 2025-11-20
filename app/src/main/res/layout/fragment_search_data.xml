@@ -7,12 +7,12 @@
     android:orientation="vertical"
     tools:context="org.me.gcu.hannah_kym_s2247460.MainActivity">
 
-<!--    <SearchView-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:id="@+id/SearchView"-->
-<!--        android:queryHint="Search"-->
-<!--        android:iconifiedByDefault="false"/>-->
+    <SearchView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/SearchView"
+        android:queryHint="Search"
+        android:iconifiedByDefault="false"/>
 
     <ListView
         android:layout_width="wrap_content"

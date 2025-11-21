@@ -337,9 +337,21 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                         String selectedItem = listData.get(position);
                         Log.d(MYSEARCHTASK, "Selected Item: " + selectedItem);
 
+                        // Bundle data to send to DetailActivity - 4b
+                        Bundle bundle = new Bundle();
+                        Item item = allItems.get(position);
+                        bundle.putString("title", item.getTitle());
+                        bundle.putString("description", item.getDescription());
+                        bundle.putString("originLongName", item.getOriginLongName());
+                        bundle.putString("originCode", item.getOriginCode());
+                        bundle.putString("destinationLongName", item.getDestinationLongName());
+                        bundle.putString("destinationCode", item.getDestinationCode());
+                        bundle.putString("pubDate", item.getPubDate());
+                        bundle.putDouble("exchangeRate", item.getExchangeRate());
 
                         // https://anna-scott.medium.com/clickable-listview-items-with-clickable-buttons-e52fa6030d36
                         Intent intent = new Intent(MainActivity.this, DetailActivity.class);
+                        intent.putExtras(bundle);
                         startActivity(intent);
                     });
                 }

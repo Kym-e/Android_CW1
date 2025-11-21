@@ -111,8 +111,6 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 
     }
 
-
-
     public void onClick(View aview)
     {
 
@@ -307,7 +305,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             ArrayList<String> listData = new ArrayList<>();
             for(Item item : allItems){ //functional programming-style for syntax!
                 Log.d(MYSEARCHTASK,"Item: " + item.toString());
-                listData.add(item.getDestinationLongName() + " (" + item.getDestinationCode() + ") - 1 GBP = " + item.getExchangeRate().toString() + " " + item.getDestinationCode());
+                listData.add(item.getDestinationLongName() + " (" + item.getDestinationCode() + ")");
             }
 
             // Update the UI thread with the result

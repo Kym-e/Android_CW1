@@ -7,9 +7,27 @@
     android:layout_height="match_parent">
 
     <TextView
-        android:id="@+id/textView"
+        android:id="@+id/itemDetails"
         android:textSize="24sp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Hello World"/>
+
+    <Button
+        android:id="@+id/exchangeRateCalculatorButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Exchange Rate Calculator" />
+
+    <Button
+        android:id="@+id/exchangeRateReverseCalculatorButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Exchange Rate Calculator Reverse" />
+
+    <FrameLayout
+        android:id="@+id/itemDetailFragment"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
 </LinearLayout>

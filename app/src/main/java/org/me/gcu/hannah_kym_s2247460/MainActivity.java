@@ -27,15 +27,13 @@ import android.widget.SearchView;
 import android.widget.TextView;
 import android.view.View.OnClickListener;
 import android.widget.ProgressBar;
-import android.widget.AdapterView;
-import android.widget.ListView;
-import android.widget.ArrayAdapter;
-import android.widget.AdapterView;
+import android.content.Intent;
 
 import android.app.Fragment;
 import android.app.FragmentManager;
 import android.app.FragmentTransaction;
 
+import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
 import org.xmlpull.v1.XmlPullParser;
@@ -67,7 +65,6 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
     private static final String MYTASK = "MyTask";
     private static final String PARSING = "Parsing";
     private static final String MYSEARCHTASK = "MySearchTask";
-
     private static final String TARGETED_PARSING = "Targeted Parsing";
 
     // Fragments
@@ -81,8 +78,10 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-//        // Initialize search widgets
-//        initSearchWidgets();
+        // Hide the action bar
+        // https://stackoverflow.com/questions/22891440/how-to-programmatically-show-and-hide-action-bar-on-one-activity
+        ActionBar actionBar =getSupportActionBar();
+        actionBar.hide();
 
         // Set up the button
         startButton = (Button)findViewById(R.id.startButton);
@@ -122,10 +121,12 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             fr = allRatesFragment;
             Log.e("MyTag","Fragment 1 Start Button selected");
             spinner.setVisibility(View.VISIBLE); //show the spinner when the task starts
+
             FragmentManager manager = getFragmentManager();
             FragmentTransaction transaction = manager.beginTransaction();
             transaction.replace(R.id.fragment,fr);
             transaction.commit();
+
             startProgress();
         } else if (aview == searchButton) {
             fr = searchRatesFragment;
@@ -227,8 +228,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                     spinner.setVisibility(View.GONE); //hide the spinner when the task is done
 
                     // update the fragment's TextView with a 'success' message
-                    allDataDisplay = (TextView)findViewById(R.id.allDataDisplay);
-//                    allDataDisplay.append(" SUCCESS!");
+                    allDataDisplay = findViewById(R.id.allDataDisplay);
                     allDataDisplay.append("Exchange Rates for British Pound Sterling (GBP):\n\n");
 
                     // display 1 of the pubDate from the feed
@@ -328,9 +328,20 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                     listView.setAdapter(arr);
 
                     // Initialize search widgets
+                    // https://stackoverflow.com/questions/9833834/android-listview-only-show-the-first-result
                     initSearchWidgets();
 
-                    // https://stackoverflow.com/questions/9833834/android-listview-only-show-the-first-result
+                    // Handle Item Clicks
+                    // https://www.tutorialspoint.com/how-to-handle-the-click-event-in-listview-in-android
+                    listView.setOnItemClickListener((parent, view, position, id) -> {
+                        String selectedItem = listData.get(position);
+                        Log.d(MYSEARCHTASK, "Selected Item: " + selectedItem);
+
+
+                        // https://anna-scott.medium.com/clickable-listview-items-with-clickable-buttons-e52fa6030d36
+                        Intent intent = new Intent(MainActivity.this, DetailActivity.class);
+                        startActivity(intent);
+                    });
                 }
             });
         }

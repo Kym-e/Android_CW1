@@ -7,7 +7,7 @@
 
     <style name="Theme.Hannah_Kym_s2247460" parent="Base.Theme.Hannah_Kym_s2247460" />
     <!-- CW_currency theme -->
-    <style name="Theme.CW_currency" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.CW_currency" parent="Theme.MaterialComponents.DayNight">
 
     </style>
 

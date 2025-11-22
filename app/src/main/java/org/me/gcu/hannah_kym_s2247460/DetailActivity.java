@@ -4,15 +4,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
 import android.os.Bundle;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.util.Log;
 import android.widget.Button;
 import android.view.View;
 import android.view.View.OnClickListener;
 
-import android.app.Fragment;
-import android.app.FragmentManager;
-import android.app.FragmentTransaction;
+import android.os.Handler;
 
 public class DetailActivity extends AppCompatActivity implements OnClickListener {
     // Tag for logging
@@ -31,11 +30,9 @@ public class DetailActivity extends AppCompatActivity implements OnClickListener
     // components
     private Button exchangeRateCalculatorButton;
     private Button exchangeRateReverseCalculatorButton;
-
-    // Fragment components
-    private Fragment fr;
-    private Fragment CalculatorFragment;
-    private Fragment ReverseCalculatorFragment;
+    private EditText changeTextEditor;
+    private String result;
+    private TextView displayAnswerTextView;
 
 
     @Override
@@ -46,7 +43,9 @@ public class DetailActivity extends AppCompatActivity implements OnClickListener
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detail);
 
+        // Bundle to get data passed from MainActivity
         Bundle bundle = getIntent().getExtras();
+
         if (bundle != null) {
             Log.d(DETAIL_ACTIVITY, "onCreate: Data received in intent extras");
             Title = bundle.getString("title");
@@ -95,43 +94,36 @@ public class DetailActivity extends AppCompatActivity implements OnClickListener
         exchangeRateReverseCalculatorButton = (Button)findViewById(R.id.exchangeRateReverseCalculatorButton);
         exchangeRateReverseCalculatorButton.setOnClickListener(this);
 
-        // Initialize fragments
-        CalculatorFragment = new FragmentExchangeRateCalculator();
-        ReverseCalculatorFragment = new FragmentExchangeRateReverseCalculator();
-        fr = CalculatorFragment;
+        // User input text editor.
+        changeTextEditor = (EditText)findViewById(R.id.enterNumber);
 
-        FragmentManager manager = getFragmentManager();
-        FragmentTransaction transaction = manager.beginTransaction();
-        transaction.replace(R.id.itemDetailFragment, fr);
-        transaction.commit();
+        // Show text textview.
+        displayAnswerTextView = (TextView)findViewById(R.id.displayAnswer);
+
     }
+
     public void onClick(View aview){
+
         if(aview == exchangeRateCalculatorButton){
-            fr = CalculatorFragment;
             Log.d(DETAIL_ACTIVITY, "onClick: Exchange Rate Calculator button clicked");
             startCalculatorThread();
         }
         else if(aview == exchangeRateReverseCalculatorButton){
-            fr = ReverseCalculatorFragment;
+
             Log.d(DETAIL_ACTIVITY, "onClick: Exchange Rate Reverse Calculator button clicked");
             startReverseCalculatorThread();
         }
-        FragmentManager manager = getFragmentManager();
-        FragmentTransaction transaction = manager.beginTransaction();
-        transaction.replace(R.id.itemDetailFragment, fr);
-        transaction.commit();
-
     }
 
     public void startCalculatorThread(){
+        Log.d("DetailActivity", "startCalculatorThread: Starting calculator thread");
         new Thread(new CalculatorTask()).start();
     }
 
-    public void startReverseCalculatorThread(){
-        new Thread(new ReverseCalculatorTask()).start();
-    }
 
     private class CalculatorTask implements Runnable {
+
+        Handler mHandler = new Handler(); //Handler to update UI
 
         public CalculatorTask() {
             // Constructor code here
@@ -140,21 +132,51 @@ public class DetailActivity extends AppCompatActivity implements OnClickListener
         @Override
         public void run() {
             // Background task code here
-            Log.d(DETAIL_ACTIVITY, "CalculatorTask: Background task running");
-
-            // ui thread
-            DetailActivity.this.runOnUiThread(new Runnable() {
+            Log.d("CalculatorTask", "CalculatorTask: Background task running");
+            result = calculate();
+            mHandler.post(new Runnable() {
                 @Override
-                public void run() {
-                    // UI update code here
-                    Log.d(DETAIL_ACTIVITY, "CalculatorTask: Updating UI from background task");
+                public void run(){
+                    displayAnswerTextView.setText(result);
                 }
             });
+
         }
+    }
+
+    private String calculate(){
+        Log.d("Calculate", "calculate: Calculation started");
+
+        String answer = "";
+        String userInputText = changeTextEditor.getText().toString();
+
+        Log.d("Calculate", "calculate: User input text: " + userInputText);
+        Log.d("Calculate", "calculate: Exchange rate: " + ExchangeRate);
+
+        try {
+            double amount = Double.parseDouble(userInputText);
+            double convertedAmount = amount * ExchangeRate;
+
+            Log.d("Calculate", "calculate: Converted amount: " + convertedAmount);
+
+            answer = String.format("%.2f %s is %.2f %s", amount, OriginCode, convertedAmount, DestinationCode);
+            return answer;
+        } catch (NumberFormatException ae) {
+            Log.e("Calculate", "calculate: Conversion error", ae);
+
+            answer = "Conversion error";
+            return answer;
+        }
+    }
+
+    public void startReverseCalculatorThread(){
+        Log.d("DetailActivity", "startReverseCalculatorThread: Starting reverse calculator thread");
+        new Thread(new ReverseCalculatorTask()).start();
     }
 
     public class ReverseCalculatorTask implements Runnable {
 
+        Handler mHandler = new Handler(); //Handler to update UI
         public ReverseCalculatorTask() {
             // Constructor code here
         }
@@ -162,16 +184,41 @@ public class DetailActivity extends AppCompatActivity implements OnClickListener
         @Override
         public void run() {
             // Background task code here
-            Log.d(DETAIL_ACTIVITY, "ReverseCalculatorTask: Background task running");
-
-            // ui thread
-            DetailActivity.this.runOnUiThread(new Runnable() {
+            Log.d("Reverse Calculator Task", "ReverseCalculatorTask: Background task running");
+            result = reverseCalculate();
+            mHandler.post(new Runnable() {
                 @Override
-                public void run() {
-                    // UI update code here
-                    Log.d(DETAIL_ACTIVITY, "ReverseCalculatorTask: Updating UI from background task");
+                public void run(){
+                    displayAnswerTextView.setText(result);
                 }
-            });
+        }
+            );
+
+        }
+    }
+
+    private String reverseCalculate(){
+        Log.d("Reverse Calculate", "reverseCalculate: Reverse calculation started");
+
+        String answer = "";
+        String userInputText = changeTextEditor.getText().toString();
+
+        Log.d("Reverse Calculate", "reverseCalculate: User input text: " + userInputText);
+        Log.d("Reverse Calculate", "reverseCalculate: Exchange rate: " + ExchangeRate);
+
+        try {
+            double amount = Double.parseDouble(userInputText);
+            double convertedAmount = amount / ExchangeRate;
+
+            Log.d("Reverse Calculate", "reverseCalculate: Converted amount: " + convertedAmount);
+
+            answer = String.format("%.2f %s is %.2f %s", amount, DestinationCode, convertedAmount, OriginCode);
+            return answer;
+        } catch (NumberFormatException ae) {
+            Log.e("Reverse Calculate", "reverseCalculate: Conversion error", ae);
+
+            answer = "Conversion error";
+            return answer;
         }
     }
 

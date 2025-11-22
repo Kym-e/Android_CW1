@@ -22,7 +22,9 @@ public class FragmentExchangeRateCalculator extends Fragment{
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
         Bundle savedInstanceState)
     {
+
         Log.d("FragmentExchangeRateCalculator", "onCreateView: Inflating layout for FragmentExchangeRateCalculator");
+
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_exchange_rate_calculator, container, false);
     }

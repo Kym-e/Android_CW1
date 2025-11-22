@@ -13,6 +13,13 @@
         android:layout_height="wrap_content"
         android:text="Hello World"/>
 
+    <EditText
+        android:id="@+id/enterNumber"
+        android:inputType="numberDecimal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter number in £"/>
+
     <Button
         android:id="@+id/exchangeRateCalculatorButton"
         android:layout_width="match_parent"
@@ -25,9 +32,10 @@
         android:layout_height="wrap_content"
         android:text="Exchange Rate Calculator Reverse" />
 
-    <FrameLayout
-        android:id="@+id/itemDetailFragment"
+    <TextView
+        android:id="@+id/displayAnswer"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:text=""/>
 
 </LinearLayout>

@@ -81,73 +81,30 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
         // Hide the action bar
         // https://stackoverflow.com/questions/22891440/how-to-programmatically-show-and-hide-action-bar-on-one-activity
         ActionBar actionBar =getSupportActionBar();
-        actionBar.hide();
-
-        // Set up the button
-        startButton = (Button)findViewById(R.id.startButton);
-        startButton.setOnClickListener(this);
-
-        // Set up the search button
-        searchButton = (Button)findViewById(R.id.searchButton);
-        searchButton.setOnClickListener(this);
+//        actionBar.hide();
 
         // Set up the spinner
         spinner= findViewById(R.id.progressBar);
         spinner.setVisibility(View.GONE);
 
-        // Set up the fragment to display all rates
-        allRatesFragment = new FragmentAllData();
-
         // Set up the fragment to search rates
         searchRatesFragment = new FragmentSearchData();
 
         // Load the fragment into the activity
-        fr = allRatesFragment;
+        fr = searchRatesFragment;
 
         FragmentManager manager = getFragmentManager();
         FragmentTransaction transaction = manager.beginTransaction();
         transaction.replace(R.id.fragment, fr);
         transaction.commit();
 
-    }
-
-    public void onClick(View aview)
-    {
-
-        if (aview == startButton)
-        {
-            fr = allRatesFragment;
-            Log.e("MyTag","Fragment 1 Start Button selected");
-            spinner.setVisibility(View.VISIBLE); //show the spinner when the task starts
-
-            FragmentManager manager = getFragmentManager();
-            FragmentTransaction transaction = manager.beginTransaction();
-            transaction.replace(R.id.fragment,fr);
-            transaction.commit();
-
-            startProgress();
-        } else if (aview == searchButton) {
-            fr = searchRatesFragment;
-            Log.e("MyTag","Fragment 2 Search Button selected");
-
-            spinner.setVisibility(View.VISIBLE); //show the spinner when the task starts
-
-            FragmentManager manager = getFragmentManager();
-            FragmentTransaction transaction = manager.beginTransaction();
-            transaction.replace(R.id.fragment,fr);
-            transaction.commit();
-
-            startSearchProgress();
-        }
-
+        spinner.setVisibility(View.VISIBLE); //show the spinner when the task starts
+        startSearchProgress();
 
     }
 
-    public void startProgress()
-    {
-        // Run network access on a separate thread;
-        new Thread(new Task(urlSource)).start();
-    } //
+    public void onClick(View aview) {}
+
 
     public void startSearchProgress()
     {
@@ -156,99 +113,6 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 
     // Need separate thread to access the internet resource over network
     // Other neater solutions should be adopted in later iterations.
-
-    private class Task implements Runnable
-    {
-        private String url;
-        public Task(String aurl){
-            url = aurl;
-        }
-        @Override
-        public void run(){
-            URL aurl;
-            URLConnection yc;
-            BufferedReader in = null;
-            String inputLine = "";
-
-
-            Log.d(MYTASK,"in run");
-
-            try
-            {
-                Log.d(MYTASK,"in try");
-                aurl = new URL(url);
-                yc = aurl.openConnection();
-                in = new BufferedReader(new InputStreamReader(yc.getInputStream()));
-
-                StringBuilder bld = new StringBuilder();
-                while ((inputLine = in.readLine()) != null){
-                    bld.append(inputLine);
-                }
-                result = bld.toString();
-                in.close();
-            }
-            catch (IOException ae) {
-                Log.e(MYTASK, "ioexception");
-            }
-
-            //Clean up any leading garbage characters
-            int i = result.indexOf("<?"); //initial tag
-            result = result.substring(i);
-
-            //Clean up any trailing garbage at the end of the file
-            i = result.indexOf("</rss>"); //final tag
-            result = result.substring(0, i + 6);
-            Log.d(MYTASK,"Finished downloading");
-
-            // Initialise the array list to contain Item objects
-            allItems = new ArrayList<>();
-
-            // Now parse the data
-            parseData(result);
-            Log.d(MYTASK,"Finished parsing");
-
-            // Prepare the parsed result for display
-            StringBuilder parsedResultString = new StringBuilder();
-            for(Item item : allItems){ //functional programming-style for syntax!
-                parsedResultString.append(item.toString()).append("\n");
-            }
-            String parsedResult = parsedResultString.toString();
-
-            Log.d(MYTASK,"Parsed Result: " + parsedResult);
-
-            // Update the UI thread with the result
-
-            MainActivity.this.runOnUiThread(new Runnable()
-            {
-                public void run() {
-                    Log.d("UI thread", "I am the UI thread");
-
-                    spinner.setVisibility(View.GONE); //hide the spinner when the task is done
-
-                    // update the fragment's TextView with a 'success' message
-                    allDataDisplay = findViewById(R.id.allDataDisplay);
-                    allDataDisplay.append("Exchange Rates for British Pound Sterling (GBP):\n\n");
-
-                    // display 1 of the pubDate from the feed
-                    if (!allItems.isEmpty()) {
-                        allDataDisplay.append("Rates published on: " + allItems.get(0).getPubDate() + "\n\n");
-                    }
-
-                    for (Item item : allItems) {
-                        Log.d("UI thread", item.toString());
-
-                        //display each item in the TextView
-                        allDataDisplay.append(item.getDestinationLongName() + " (" + item.getDestinationCode() + ") " +  "\n");
-                        allDataDisplay.append("1 GBP = " + item.getExchangeRate().toString() + " " + item.getDestinationCode() + "\n");
-                        allDataDisplay.append("\n");
-                    }
-
-
-                }
-            });
-        }
-
-    }
 
 
     private class SearchTask implements Runnable
@@ -305,7 +169,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             ArrayList<String> listData = new ArrayList<>();
             for(Item item : allItems){ //functional programming-style for syntax!
                 Log.d(MYSEARCHTASK,"Item: " + item.toString());
-                listData.add(item.getDestinationLongName() + " (" + item.getDestinationCode() + ")");
+                listData.add(item.getDestinationLongName() + " (" + item.getDestinationCode() + ") - 1 GBP = " + item.getExchangeRate().toString() + " " + item.getDestinationCode());
             }
 
             // Update the UI thread with the result

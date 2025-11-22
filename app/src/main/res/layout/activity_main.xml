@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MPD XML Starter code 2025-2026 -->
-<!--<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"-->
-<!--    android:layout_width="fill_parent"-->
-<!--    android:layout_height="fill_parent">-->
 
     <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -12,18 +9,10 @@
         android:layout_height="fill_parent"
         android:gravity="top|center_horizontal">
 
-        <Button
-            android:id="@+id/startButton"
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"
-            android:text="Exchange Rates"
-            />
-        <Button
-            android:id="@+id/searchButton"
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"
-            android:text="Search for Exchange Rates"
-            />
+        <FrameLayout
+            android:id="@+id/fragment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
 
         <!-- Progress Bar: spinner -->
         <ProgressBar
@@ -34,10 +23,4 @@
             android:layout_gravity="center"
             android:progressDrawable="@drawable/circular_progress_bar" />
 
-        <FrameLayout
-            android:id="@+id/fragment"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
     </LinearLayout>
-<!--</ScrollView>-->

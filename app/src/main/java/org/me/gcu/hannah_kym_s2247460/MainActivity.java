@@ -35,6 +35,7 @@ import android.app.FragmentTransaction;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
@@ -78,10 +79,11 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Hide the action bar
-        // https://stackoverflow.com/questions/22891440/how-to-programmatically-show-and-hide-action-bar-on-one-activity
-        ActionBar actionBar =getSupportActionBar();
-//        actionBar.hide();
+        // https://developer.android.com/develop/ui/views/components/appbar/setting-up
+        Toolbar myToolbar = (Toolbar) findViewById(R.id.my_toolbar);
+        setSupportActionBar(myToolbar);
+        getSupportActionBar().setTitle("Exchange Rates");
+
 
         // Set up the spinner
         spinner= findViewById(R.id.progressBar);

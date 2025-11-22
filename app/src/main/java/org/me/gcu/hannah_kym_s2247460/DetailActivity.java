@@ -10,6 +10,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 public class DetailActivity extends AppCompatActivity implements OnClickListener {
     // Tag for logging
@@ -35,11 +36,16 @@ public class DetailActivity extends AppCompatActivity implements OnClickListener
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         Log.d(DETAIL_ACTIVITY, "onCreate: DetailActivity started");
         // todo: Review https://www.geeksforgeeks.org/android/actionbar-in-android-with-example/ for more action bar options
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detail);
+
+        // https://developer.android.com/develop/ui/views/components/appbar/setting-up
+        Toolbar myToolbar = (Toolbar) findViewById(R.id.my_detail_toolbar);
+        setSupportActionBar(myToolbar);
 
         // Bundle to get data passed from MainActivity
         Bundle bundle = getIntent().getExtras();

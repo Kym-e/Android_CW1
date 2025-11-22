@@ -1,17 +1,15 @@
 package org.me.gcu.hannah_kym_s2247460;
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
-
 import android.os.Bundle;
-import android.widget.EditText;
-import android.widget.TextView;
+import android.os.Handler;
 import android.util.Log;
-import android.widget.Button;
 import android.view.View;
 import android.view.View.OnClickListener;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
 
-import android.os.Handler;
+import androidx.appcompat.app.AppCompatActivity;
 
 public class DetailActivity extends AppCompatActivity implements OnClickListener {
     // Tag for logging
@@ -37,7 +35,7 @@ public class DetailActivity extends AppCompatActivity implements OnClickListener
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        Log.d("DetailActivity", "onCreate: DetailActivity started");
+        Log.d(DETAIL_ACTIVITY, "onCreate: DetailActivity started");
         // todo: Review https://www.geeksforgeeks.org/android/actionbar-in-android-with-example/ for more action bar options
 
         super.onCreate(savedInstanceState);
@@ -56,10 +54,10 @@ public class DetailActivity extends AppCompatActivity implements OnClickListener
             DestinationCode = bundle.getString("destinationCode");
             PubDate = bundle.getString("pubDate");
             ExchangeRate = bundle.getDouble("exchangeRate");
-            Log.d("DetailActivity", String.format("onCreate: title=%s, description=%s, originLongName=%s, originCode=%s, destinationLongName=%s, destinationCode=%s, pubDate=%s, exchangeRate=%.4f",
+            Log.d(DETAIL_ACTIVITY, String.format("onCreate: title=%s, description=%s, originLongName=%s, originCode=%s, destinationLongName=%s, destinationCode=%s, pubDate=%s, exchangeRate=%.4f",
                     Title, Description, OriginLongName, OriginCode, DestinationLongName, DestinationCode, PubDate, ExchangeRate));
         } else {
-            Log.e("DetailActivity", "onCreate: No data received in intent extras");
+            Log.e(DETAIL_ACTIVITY, "onCreate: No data received in intent extras");
             Title = "N/A";
             Description = "N/A";
             OriginLongName = "N/A";
@@ -116,7 +114,7 @@ public class DetailActivity extends AppCompatActivity implements OnClickListener
     }
 
     public void startCalculatorThread(){
-        Log.d("DetailActivity", "startCalculatorThread: Starting calculator thread");
+        Log.d(DETAIL_ACTIVITY, "startCalculatorThread: Starting calculator thread");
         new Thread(new CalculatorTask()).start();
     }
 
@@ -147,6 +145,7 @@ public class DetailActivity extends AppCompatActivity implements OnClickListener
     private String calculate(){
         Log.d("Calculate", "calculate: Calculation started");
 
+        // Source: Handler 2
         String answer = "";
         String userInputText = changeTextEditor.getText().toString();
 
@@ -170,7 +169,7 @@ public class DetailActivity extends AppCompatActivity implements OnClickListener
     }
 
     public void startReverseCalculatorThread(){
-        Log.d("DetailActivity", "startReverseCalculatorThread: Starting reverse calculator thread");
+        Log.d(DETAIL_ACTIVITY, "startReverseCalculatorThread: Starting reverse calculator thread");
         new Thread(new ReverseCalculatorTask()).start();
     }
 
@@ -199,6 +198,8 @@ public class DetailActivity extends AppCompatActivity implements OnClickListener
 
     private String reverseCalculate(){
         Log.d("Reverse Calculate", "reverseCalculate: Reverse calculation started");
+
+        // Source: Handler 2
 
         String answer = "";
         String userInputText = changeTextEditor.getText().toString();

@@ -11,6 +11,7 @@ public class Item {
     private String destinationCode;
     private Double exchangeRate;
     private String pubDate;
+    private String currencyStrength;
 
 
     // Default constructor
@@ -23,6 +24,8 @@ public class Item {
         this.destinationCode = "";
         this.exchangeRate = 0.0;
         this.pubDate = "";
+        this.currencyStrength = "Unknown";
+
     }
 
     // Getters and Setters
@@ -132,6 +135,13 @@ public class Item {
         Log.d("Item", String.format("Publication Date set: %s", this.pubDate));
     }
 
+    public String getCurrencyStrength(){return currencyStrength;}
+
+    public void setCurrencyStrength(String currencyStrength) {
+        this.currencyStrength = currencyStrength;
+    }
+    
+
     // toString method for easy representation
     @Override
     public String toString() {
@@ -141,7 +151,8 @@ public class Item {
                 ", originCode='" + originCode + '\'' +
                 ", destinationLongName='" + destinationLongName + '\'' +
                 ", destinationCode='" + destinationCode + '\'' +
-                ", exchangeRate=" + exchangeRate +
+                ", exchangeRate=" + exchangeRate + '\'' +
+                ", currencyStrength=" + currencyStrength +
                 '}';
     }
 }

@@ -170,7 +170,9 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             //Prepare data for the list view
             ArrayList<String> listData = new ArrayList<>();
             for(Item item : allItems){ //functional programming-style for syntax!
-                Log.d(MYSEARCHTASK,"Item: " + item.toString());
+                // todo: set currency strength for each item
+                item.setCurrencyStrength(currencyStrength(item.getExchangeRate()));
+                Log.d(MYSEARCHTASK,"Item: " + item);
                 listData.add(item.getDestinationLongName() + " (" + item.getDestinationCode() + ") - 1 GBP = " + item.getExchangeRate().toString() + " " + item.getDestinationCode());
             }
 
@@ -260,6 +262,20 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                 return false;
             }
         });
+    }
+
+    private String currencyStrength(Double exchangeRate){
+        if (exchangeRate < 1.0) {
+            return "STRONG";
+        } else if (exchangeRate >= 1.0 && exchangeRate < 5.0) {
+            return "SLIGHTLY-STRONG";
+        } else if (exchangeRate >= 5.0 && exchangeRate < 10.0) {
+            return "SLIGHTLY-WEAK";
+        } else if (exchangeRate >= 10.0) {
+            return "WEAK";
+        } else {
+            return "ERROR-UNKNOWN";
+        }
     }
 
     private void parseData(String result) {

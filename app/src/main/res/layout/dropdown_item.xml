@@ -9,4 +9,5 @@
     android:paddingEnd="16dp"
     android:gravity="center_vertical"
     android:layout_below="@+id/listViewSearchData"
+    android:id="@+id/ListViewtext"
     />

@@ -179,12 +179,9 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                     // Set up the list view - https://www.geeksforgeeks.org/android/android-listview-in-java-with-example/
                     listView = findViewById(R.id.listViewSearchData);
 
-                    // Adapter
-                    // TODO: Setup Custom Adapter to change background colours
-                    ArrayAdapter<String> arr;
-
-                    arr = new ArrayAdapter<>(MainActivity.this, R.layout.dropdown_item, listData);
-                    listView.setAdapter(arr);
+                    // Custom Adapter - https://www.geeksforgeeks.org/android/custom-arrayadapter-with-listview-in-android/
+                    ItemAdapter itemAdapter = new ItemAdapter(MainActivity.this, allItems);
+                    listView.setAdapter(itemAdapter);
 
                     // Initialize search widgets - https://stackoverflow.com/questions/9833834/android-listview-only-show-the-first-result
                     initSearchWidgets();

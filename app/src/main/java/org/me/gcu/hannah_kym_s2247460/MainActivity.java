@@ -17,6 +17,7 @@
 
 package org.me.gcu.hannah_kym_s2247460;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -170,7 +171,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             //Prepare data for the list view
             ArrayList<String> listData = new ArrayList<>();
             for(Item item : allItems){ //functional programming-style for syntax!
-                // todo: set currency strength for each item
+
                 item.setCurrencyStrength(currencyStrength(item.getExchangeRate()));
                 Log.d(MYSEARCHTASK,"Item: " + item);
                 listData.add(item.getDestinationLongName() + " (" + item.getDestinationCode() + ") - 1 GBP = " + item.getExchangeRate().toString() + " " + item.getDestinationCode());
@@ -188,14 +189,22 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                     // Set up the list view
                     // https://www.geeksforgeeks.org/android/android-listview-in-java-with-example/
                     listView = findViewById(R.id.listViewSearchData);
+
                     ArrayAdapter<String> arr;
 
                     arr = new ArrayAdapter<>(MainActivity.this, R.layout.dropdown_item, listData);
                     listView.setAdapter(arr);
 
+                    // todo: set background colours - https://www.youtube.com/watch?v=6qYNxtG0LNE - possibly need custom adapter
+                    // https://stackoverflow.com/questions/18033260/set-background-color-android
+//                    listView.setBackgroundColor(Color.parseColor("#48f542"));  // example for the whole list
+
+
                     // Initialize search widgets
                     // https://stackoverflow.com/questions/9833834/android-listview-only-show-the-first-result
                     initSearchWidgets();
+
+                    listView.getItemAtPosition(4);
 
                     // Handle Item Clicks
                     // https://www.tutorialspoint.com/how-to-handle-the-click-event-in-listview-in-android

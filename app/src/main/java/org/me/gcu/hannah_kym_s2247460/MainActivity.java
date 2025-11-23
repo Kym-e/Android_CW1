@@ -51,9 +51,6 @@ import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity implements OnClickListener {
 
-    private TextView allDataDisplay;
-    private Button startButton;
-    private Button searchButton;
     private String result;
     private String url1="";
     private String urlSource="https://www.fx-exchange.com/gbp/rss.xml";
@@ -76,7 +73,6 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
     private static final String TARGETED_PARSING = "Targeted Parsing";
 
     // Fragments
-    private Fragment allRatesFragment;
     private Fragment searchRatesFragment;
     private Fragment fr;
 
@@ -133,17 +129,12 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 
     public void onClick(View aview) {}
 
-
     public void startSearchThread()
     {
         new Thread(new SearchTask(urlSource)).start();
 
         Log.d(SEARCHTHREAD, "Search Thread Started");
     }
-
-    // Need separate thread to access the internet resource over network
-    // Other neater solutions should be adopted in later iterations.
-
 
     private class SearchTask implements Runnable
     {

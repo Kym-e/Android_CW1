@@ -18,6 +18,7 @@
 package org.me.gcu.hannah_kym_s2247460;
 
 import android.os.Bundle;
+import android.os.Handler;
 import android.util.Log;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -146,12 +147,17 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 
     private class SearchTask implements Runnable
     {
+        Handler mHandler = new Handler();
         private String url;
         public SearchTask(String aurl){
+            // Constructor Code Here
             url = aurl;
         }
+
         @Override
         public void run(){
+            Log.d(MYSEARCHTASK, "SearchTask: Background Task Running");
+
             // Get data from Exchange Rate URL
             getDataFromUrl();
 
@@ -160,6 +166,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 
             // Now parse the data
             parseData(result);
+
             Log.d(MYSEARCHTASK,"Finished parsing");
 
             //Prepare data for the list view
@@ -171,37 +178,27 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                 listData.add(item.getDestinationLongName() + " (" + item.getDestinationCode() + ") - 1 GBP = " + item.getExchangeRate().toString() + " " + item.getDestinationCode());
             }
 
-            // Update the UI thread with the result
-
-            MainActivity.this.runOnUiThread(new Runnable()
-            {
+            mHandler.post(new Runnable() {
+                @Override
                 public void run() {
-                    Log.d("UI thread", "I am the UI thread");
+                    Log.d("mHandler", "mHandler started to handle the UI");
 
                     spinner.setVisibility(View.GONE); //hide the spinner when the task is done
 
-                    // Set up the list view
-                    // https://www.geeksforgeeks.org/android/android-listview-in-java-with-example/
+                    // Set up the list view - https://www.geeksforgeeks.org/android/android-listview-in-java-with-example/
                     listView = findViewById(R.id.listViewSearchData);
 
+                    // Adapter
+                    // TODO: Setup Custom Adapter to change background colours
                     ArrayAdapter<String> arr;
 
                     arr = new ArrayAdapter<>(MainActivity.this, R.layout.dropdown_item, listData);
                     listView.setAdapter(arr);
 
-                    // todo: set background colours - https://www.youtube.com/watch?v=6qYNxtG0LNE - possibly need custom adapter
-                    // https://stackoverflow.com/questions/18033260/set-background-color-android
-//                    listView.setBackgroundColor(Color.parseColor("#48f542"));  // example for the whole list
-
-
-                    // Initialize search widgets
-                    // https://stackoverflow.com/questions/9833834/android-listview-only-show-the-first-result
+                    // Initialize search widgets - https://stackoverflow.com/questions/9833834/android-listview-only-show-the-first-result
                     initSearchWidgets();
 
-                    listView.getItemAtPosition(4);
-
-                    // Handle Item Clicks
-                    // https://www.tutorialspoint.com/how-to-handle-the-click-event-in-listview-in-android
+                    // Handle Item Clicks - https://www.tutorialspoint.com/how-to-handle-the-click-event-in-listview-in-android
                     listView.setOnItemClickListener((parent, view, position, id) -> {
                         String selectedItem = listData.get(position);
                         Log.d(MYSEARCHTASK, "Selected Item: " + selectedItem);
@@ -225,6 +222,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                     });
                 }
             });
+
         }
 
         private void getDataFromUrl() {

@@ -19,6 +19,7 @@ package org.me.gcu.hannah_kym_s2247460;
 
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.StrictMode;
 import android.util.Log;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -48,6 +49,7 @@ import java.io.StringReader;
 import java.net.URL;
 import java.net.URLConnection;
 import java.util.ArrayList;
+import java.util.Currency;
 
 public class MainActivity extends AppCompatActivity implements OnClickListener {
 
@@ -91,6 +93,10 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
         spinner.setVisibility(View.VISIBLE); //show the spinner when the task starts
 
         startSearchThread();
+
+        // https://stackoverflow.com/questions/18953632/how-to-set-image-from-url-for-imageview
+        StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();
+        StrictMode.setThreadPolicy(policy);
 
         Log.d(ONCREATE, "On Create Finished");
     }
@@ -166,6 +172,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 
                 item.setCurrencyStrength(currencyStrength(item.getExchangeRate()));
                 Log.d(MYSEARCHTASKRESULTS,"Item: " + item);
+
                 listData.add(item.getDestinationLongName() + " (" + item.getDestinationCode() + ") - 1 GBP = " + item.getExchangeRate().toString() + " " + item.getDestinationCode());
             }
 

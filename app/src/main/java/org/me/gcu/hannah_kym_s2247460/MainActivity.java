@@ -17,7 +17,6 @@
 
 package org.me.gcu.hannah_kym_s2247460;
 
-import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -34,7 +33,6 @@ import android.app.Fragment;
 import android.app.FragmentManager;
 import android.app.FragmentTransaction;
 
-import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
@@ -51,6 +49,7 @@ import java.net.URLConnection;
 import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity implements OnClickListener {
+
     private TextView allDataDisplay;
     private Button startButton;
     private Button searchButton;
@@ -64,9 +63,15 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
     private ProgressBar spinner;  //declare the progress bar as spinner
 
     // Tag strings for logging
-    private static final String MYTASK = "MyTask";
+    private static final String LOADINGSPINNER = "LoadSpinnerSetup";
+    private static final String FRAGMENTS = "FragementsSetup";
+    private static final String TOOLBAR = "ToolbarSetup";
+    private static final String ONCREATE = "OnCreate";
     private static final String PARSING = "Parsing";
+    private static final String SEARCHTHREAD = "SearchThread";
+    private static final String GETDATAFROMURL = "GetDataFromUrl";
     private static final String MYSEARCHTASK = "MySearchTask";
+    private static final String MYSEARCHTASKRESULTS = "MySearchTaskResults";
     private static final String TARGETED_PARSING = "Targeted Parsing";
 
     // Fragments
@@ -80,16 +85,28 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // https://developer.android.com/develop/ui/views/components/appbar/setting-up
-        Toolbar myToolbar = (Toolbar) findViewById(R.id.my_toolbar);
-        setSupportActionBar(myToolbar);
-        getSupportActionBar().setTitle("Exchange Rates");
+        setupToolbar();
 
+        setupLoadingSpinner();
 
+        setupFragments();
+
+        spinner.setVisibility(View.VISIBLE); //show the spinner when the task starts
+
+        startSearchThread();
+
+        Log.d(ONCREATE, "On Create Finished");
+    }
+
+    private void setupLoadingSpinner() {
         // Set up the spinner
         spinner= findViewById(R.id.progressBar);
         spinner.setVisibility(View.GONE);
 
+        Log.d(LOADINGSPINNER, "Loading Spinner setup");
+    }
+
+    private void setupFragments() {
         // Set up the fragment to search rates
         searchRatesFragment = new FragmentSearchData();
 
@@ -101,17 +118,26 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
         transaction.replace(R.id.fragment, fr);
         transaction.commit();
 
-        spinner.setVisibility(View.VISIBLE); //show the spinner when the task starts
-        startSearchProgress();
+        Log.d(FRAGMENTS, "Fragments Set Up");
+    }
 
+    private void setupToolbar() {
+        // https://developer.android.com/develop/ui/views/components/appbar/setting-up
+        Toolbar myToolbar = (Toolbar) findViewById(R.id.my_toolbar);
+        setSupportActionBar(myToolbar);
+        getSupportActionBar().setTitle("Exchange Rates");
+
+        Log.d(TOOLBAR, "Toolbar Setup");
     }
 
     public void onClick(View aview) {}
 
 
-    public void startSearchProgress()
+    public void startSearchThread()
     {
         new Thread(new SearchTask(urlSource)).start();
+
+        Log.d(SEARCHTHREAD, "Search Thread Started");
     }
 
     // Need separate thread to access the internet resource over network
@@ -126,40 +152,8 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
         }
         @Override
         public void run(){
-            URL aurl;
-            URLConnection yc;
-            BufferedReader in = null;
-            String inputLine = "";
-
-
-            Log.d(MYSEARCHTASK,"in run");
-
-            try
-            {
-                Log.d(MYSEARCHTASK,"in try");
-                aurl = new URL(url);
-                yc = aurl.openConnection();
-                in = new BufferedReader(new InputStreamReader(yc.getInputStream()));
-
-                StringBuilder bld = new StringBuilder();
-                while ((inputLine = in.readLine()) != null){
-                    bld.append(inputLine);
-                }
-                result = bld.toString();
-                in.close();
-            }
-            catch (IOException ae) {
-                Log.e(MYSEARCHTASK, "ioexception");
-            }
-
-            //Clean up any leading garbage characters
-            int i = result.indexOf("<?"); //initial tag
-            result = result.substring(i);
-
-            //Clean up any trailing garbage at the end of the file
-            i = result.indexOf("</rss>"); //final tag
-            result = result.substring(0, i + 6);
-            Log.d(MYSEARCHTASK,"Finished downloading");
+            // Get data from Exchange Rate URL
+            getDataFromUrl();
 
             // Initialise the array list to contain Item objects
             allItems = new ArrayList<>();
@@ -173,7 +167,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
             for(Item item : allItems){ //functional programming-style for syntax!
 
                 item.setCurrencyStrength(currencyStrength(item.getExchangeRate()));
-                Log.d(MYSEARCHTASK,"Item: " + item);
+                Log.d(MYSEARCHTASKRESULTS,"Item: " + item);
                 listData.add(item.getDestinationLongName() + " (" + item.getDestinationCode() + ") - 1 GBP = " + item.getExchangeRate().toString() + " " + item.getDestinationCode());
             }
 
@@ -231,6 +225,40 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                     });
                 }
             });
+        }
+
+        private void getDataFromUrl() {
+            URL aurl;
+            URLConnection yc;
+            BufferedReader in = null;
+            String inputLine = "";
+
+            try
+            {
+                Log.d(GETDATAFROMURL,"Trying to get data");
+                aurl = new URL(url);
+                yc = aurl.openConnection();
+                in = new BufferedReader(new InputStreamReader(yc.getInputStream()));
+
+                StringBuilder bld = new StringBuilder();
+                while ((inputLine = in.readLine()) != null){
+                    bld.append(inputLine);
+                }
+                result = bld.toString();
+                in.close();
+            }
+            catch (IOException ae) {
+                Log.e(GETDATAFROMURL, "ioexception: " + ae);
+            }
+
+            //Clean up any leading garbage characters
+            int i = result.indexOf("<?"); //initial tag
+            result = result.substring(i);
+
+            //Clean up any trailing garbage at the end of the file
+            i = result.indexOf("</rss>"); //final tag
+            result = result.substring(0, i + 6);
+            Log.d(GETDATAFROMURL,"Finished downloading");
         }
 
     }

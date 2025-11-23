@@ -183,7 +183,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                     ItemAdapter itemAdapter = new ItemAdapter(MainActivity.this, allItems);
                     listView.setAdapter(itemAdapter);
 
-                    // Initialize search widgets - https://stackoverflow.com/questions/9833834/android-listview-only-show-the-first-result
+                    // Initialize search widgets -
                     initSearchWidgets();
 
                     // Handle Item Clicks - https://www.tutorialspoint.com/how-to-handle-the-click-event-in-listview-in-android
@@ -279,9 +279,14 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                     Log.d(MYSEARCHTASK,"Filtered Item: " + item.toString());
                     listData.add(item.getDestinationLongName() + " (" + item.getDestinationCode() + ") - 1 GBP = " + item.getExchangeRate().toString() + " " + item.getDestinationCode());
                 }
-                ArrayAdapter<String> arr;
-                arr = new ArrayAdapter<>(MainActivity.this, R.layout.dropdown_item, listData);
-                listView.setAdapter(arr);
+//                ArrayAdapter<String> arr;
+//                arr = new ArrayAdapter<>(MainActivity.this, R.layout.dropdown_item, listData);
+//                listView.setAdapter(arr);
+
+                // Custom Adapter - https://www.geeksforgeeks.org/android/custom-arrayadapter-with-listview-in-android/
+                listView = findViewById(R.id.listViewSearchData);
+                ItemAdapter itemAdapter = new ItemAdapter(MainActivity.this, filteredItems);
+                listView.setAdapter(itemAdapter);
                 return false;
             }
         });

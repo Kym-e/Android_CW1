@@ -6,15 +6,18 @@
     </style>
 
     <style name="Theme.Hannah_Kym_s2247460" parent="Base.Theme.Hannah_Kym_s2247460" />
+
     <!-- CW_currency theme -->
     <style name="Theme.CW_currency" parent="Theme.MaterialComponents.DayNight.NoActionBar">
 
     </style>
 
     <!-- Splash Screen -->
+
     <!-- https://medium.com/@manishkumar_75473/building-a-splash-screen-in-android-the-right-way-2025-edition-084683381283 -->
     <!-- https://developer.android.com/develop/ui/views/launch/splash-screen -->
     <!-- https://www.geeksforgeeks.org/android/android-you-need-to-use-a-theme-appcompat-theme-or-descendant-with-this-activity/ -->
+
     <style name="Theme.Hannah_Kym_s2247460.Splash" parent="Theme.SplashScreen">
         <!-- Background colour -->
         <item name="android:windowSplashScreenBackground">#FFFFFF</item>

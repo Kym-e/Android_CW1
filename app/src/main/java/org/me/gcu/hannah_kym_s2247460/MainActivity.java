@@ -51,6 +51,8 @@ import java.net.URL;
 import java.net.URLConnection;
 import java.util.ArrayList;
 import java.util.Currency;
+import java.util.HashSet;
+import java.util.Set;
 
 public class MainActivity extends AppCompatActivity implements OnClickListener {
 
@@ -82,6 +84,10 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
     // Data Status
     public Boolean dataReady = false;
 
+    // data pubdate set
+    private HashSet<String> pubDates = new HashSet<String>();
+    private TextView pubDateText;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -104,7 +110,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
         StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();
         StrictMode.setThreadPolicy(policy);
 
-        // Set up an OnPreDrawListener to the root view.
+        // Set up an OnPreDrawListener to the root view. - https://developer.android.com/develop/ui/views/launch/splash-screen
         final View content = findViewById(android.R.id.content);
         content.getViewTreeObserver().addOnPreDrawListener(
                 new ViewTreeObserver.OnPreDrawListener() {
@@ -152,7 +158,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
         // https://developer.android.com/develop/ui/views/components/appbar/setting-up
         Toolbar myToolbar = (Toolbar) findViewById(R.id.my_toolbar);
         setSupportActionBar(myToolbar);
-        getSupportActionBar().setTitle("Exchange Rates");
+        getSupportActionBar().setTitle("");
 
         Log.d(TOOLBAR, "Toolbar Setup");
     }
@@ -198,8 +204,14 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                 Log.d(MYSEARCHTASKRESULTS,"Item: " + item);
 
                 listData.add(item.getDestinationLongName() + " (" + item.getDestinationCode() + ") - 1 GBP = " + item.getExchangeRate().toString() + " " + item.getDestinationCode());
+
+                // todo: pubdates for main screen
+                pubDates.add(item.getPubDate());
+                pubDateText = findViewById(R.id.pubDateTextView);
+
             }
 
+            Log.d("PubDateHashSet", pubDates.toString());
             dataReady = true;
 
             mHandler.post(new Runnable() {
@@ -208,6 +220,10 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                     Log.d("mHandler", "mHandler started to handle the UI");
 
                     spinner.setVisibility(View.GONE); //hide the spinner when the task is done
+
+                    // https://www.geeksforgeeks.org/java/how-to-get-elements-by-index-from-hashset-in-java/
+                    String[] pubDatesArray = pubDates.toArray(new String[pubDates.size()]);
+                    pubDateText.setText(pubDatesArray[0]);
 
 
                     // Set up the list view - https://www.geeksforgeeks.org/android/android-listview-in-java-with-example/
@@ -313,9 +329,6 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                     Log.d(MYSEARCHTASK,"Filtered Item: " + item.toString());
                     listData.add(item.getDestinationLongName() + " (" + item.getDestinationCode() + ") - 1 GBP = " + item.getExchangeRate().toString() + " " + item.getDestinationCode());
                 }
-//                ArrayAdapter<String> arr;
-//                arr = new ArrayAdapter<>(MainActivity.this, R.layout.dropdown_item, listData);
-//                listView.setAdapter(arr);
 
                 // Custom Adapter - https://www.geeksforgeeks.org/android/custom-arrayadapter-with-listview-in-android/
                 listView = findViewById(R.id.listViewSearchData);

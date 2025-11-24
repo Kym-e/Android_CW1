@@ -14,9 +14,24 @@
         android:queryHint="Search"
         android:iconifiedByDefault="false"/>
 
+    <TextView
+        android:id="@+id/pubDateTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="bottom|center"
+        android:textColor="@android:color/black"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        tools:ignore="RtlHardcoded"
+        android:layout_marginBottom="20dp"
+
+        android:text="Exchange Rates correct as of..." />
+
     <ListView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:id="@+id/listViewSearchData"/>
+        android:id="@+id/listViewSearchData">
+    </ListView>
 
 </LinearLayout>

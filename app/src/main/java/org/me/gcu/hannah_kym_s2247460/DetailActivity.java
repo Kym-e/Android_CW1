@@ -32,6 +32,9 @@ public class DetailActivity extends AppCompatActivity implements OnClickListener
     private EditText changeTextEditor;
     private String result;
     private TextView displayAnswerTextView;
+    private TextView pubdate;
+    private TextView exchangeRateDetailsTitle;
+    private TextView exchangeRateDetails;
 
 
     @Override
@@ -44,10 +47,49 @@ public class DetailActivity extends AppCompatActivity implements OnClickListener
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detail);
 
-        // https://developer.android.com/develop/ui/views/components/appbar/setting-up
-        Toolbar myToolbar = (Toolbar) findViewById(R.id.my_detail_toolbar);
-        setSupportActionBar(myToolbar);
+        setupToolbar();
 
+        setupDataFromBundle();
+
+        setupBackToMainScreenArrow();
+
+        // Set the pub date in the TextView onCreate
+        pubdate = findViewById(R.id.pubDateTextViewDetail);
+        pubdate.setText(PubDate);
+
+        // Set the Exchange Rate Details Title onCreate
+        exchangeRateDetailsTitle = findViewById(R.id.exchangeRateDetailsTextViewDetail);
+
+        // Set the Exchange Rate Details onCreate
+        exchangeRateDetails = findViewById(R.id.exchangeRateTextViewDetail);
+        String exchangeRateDetailsText = "1 " + OriginCode + " = " +
+                String.format("%.4f", ExchangeRate) + " " +  DestinationCode;
+        exchangeRateDetails.setText(exchangeRateDetailsText);
+
+        // Set up the Calculate Conversion button
+        exchangeRateCalculatorButton = (Button)findViewById(R.id.exchangeRateCalculatorButton);
+        exchangeRateCalculatorButton.setOnClickListener(this);
+
+        // Set up the Reverse Calculate Conversion button
+        exchangeRateReverseCalculatorButton = (Button)findViewById(R.id.exchangeRateReverseCalculatorButton);
+        exchangeRateReverseCalculatorButton.setOnClickListener(this);
+
+        // User input text editor.
+        changeTextEditor = (EditText)findViewById(R.id.enterNumber);
+
+        // Show text textview.
+        displayAnswerTextView = (TextView)findViewById(R.id.displayAnswer);
+
+    }
+
+    private void setupBackToMainScreenArrow() {
+        // Enable the Up button for more navigation options
+        // https://stackoverflow.com/questions/39052127/how-to-add-an-actionbar-in-android-studio-for-beginners
+        getSupportActionBar().setTitle(DestinationLongName); // for set actionbar title
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true); // for add back arrow in action bar
+    }
+
+    private void setupDataFromBundle() {
         // Bundle to get data passed from MainActivity
         Bundle bundle = getIntent().getExtras();
 
@@ -75,36 +117,12 @@ public class DetailActivity extends AppCompatActivity implements OnClickListener
             ExchangeRate = 0.0;
             Log.d(DETAIL_ACTIVITY, "onCreate: Default values assigned");
         }
+    }
 
-        // Enable the Up button for more navigation options
-        // https://stackoverflow.com/questions/39052127/how-to-add-an-actionbar-in-android-studio-for-beginners
-        getSupportActionBar().setTitle(DestinationLongName); // for set actionbar title
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true); // for add back arrow in action bar
-
-        // Set the details in the TextView onCreate
-        TextView itemDetail = findViewById(R.id.itemDetails);
-
-        String detailText = "Rate correct as of " + PubDate + "\n\n" +
-                "1 " + OriginLongName + " (" + OriginCode + ") = " +
-                String.format("%.4f", ExchangeRate) + " " +
-                DestinationLongName + " (" + DestinationCode + ")";
-
-        itemDetail.setText(detailText);
-
-        // Set up the Calculate Conversion button
-        exchangeRateCalculatorButton = (Button)findViewById(R.id.exchangeRateCalculatorButton);
-        exchangeRateCalculatorButton.setOnClickListener(this);
-
-        // Set up the Reverse Calculate Conversion button
-        exchangeRateReverseCalculatorButton = (Button)findViewById(R.id.exchangeRateReverseCalculatorButton);
-        exchangeRateReverseCalculatorButton.setOnClickListener(this);
-
-        // User input text editor.
-        changeTextEditor = (EditText)findViewById(R.id.enterNumber);
-
-        // Show text textview.
-        displayAnswerTextView = (TextView)findViewById(R.id.displayAnswer);
-
+    private void setupToolbar() {
+        // https://developer.android.com/develop/ui/views/components/appbar/setting-up
+        Toolbar myToolbar = (Toolbar) findViewById(R.id.my_detail_toolbar);
+        setSupportActionBar(myToolbar);
     }
 
     public void onClick(View aview){

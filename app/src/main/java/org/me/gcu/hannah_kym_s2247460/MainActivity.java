@@ -196,7 +196,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 
             Log.d(MYSEARCHTASK,"Finished parsing");
 
-            //Prepare data for the list view
+            //Prepare data for the list view and publication date on main screen
             ArrayList<String> listData = new ArrayList<>();
             for(Item item : allItems){ //functional programming-style for syntax!
 
@@ -205,7 +205,6 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 
                 listData.add(item.getDestinationLongName() + " (" + item.getDestinationCode() + ") - 1 GBP = " + item.getExchangeRate().toString() + " " + item.getDestinationCode());
 
-                // todo: pubdates for main screen
                 pubDates.add(item.getPubDate());
                 pubDateText = findViewById(R.id.pubDateTextView);
 
@@ -223,8 +222,9 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 
                     // https://www.geeksforgeeks.org/java/how-to-get-elements-by-index-from-hashset-in-java/
                     String[] pubDatesArray = pubDates.toArray(new String[pubDates.size()]);
-                    pubDateText.setText(pubDatesArray[0]);
 
+                    // Set pub date on main screen
+                    pubDateText.setText(pubDatesArray[0]);
 
                     // Set up the list view - https://www.geeksforgeeks.org/android/android-listview-in-java-with-example/
                     listView = findViewById(R.id.listViewSearchData);

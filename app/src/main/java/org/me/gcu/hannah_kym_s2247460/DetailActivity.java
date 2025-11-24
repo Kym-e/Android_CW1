@@ -36,6 +36,7 @@ public class DetailActivity extends AppCompatActivity implements OnClickListener
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        setTheme(R.style.Theme_CW_currency);
 
         Log.d(DETAIL_ACTIVITY, "onCreate: DetailActivity started");
         // todo: Review https://www.geeksforgeeks.org/android/actionbar-in-android-with-example/ for more action bar options

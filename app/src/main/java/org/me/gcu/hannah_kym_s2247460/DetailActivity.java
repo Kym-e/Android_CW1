@@ -188,7 +188,7 @@ public class DetailActivity extends AppCompatActivity implements OnClickListener
         } catch (NumberFormatException ae) {
             Log.e("Calculate", "calculate: Conversion error", ae);
 
-            answer = "Conversion error";
+            answer = "Enter an amount";
             return answer;
         }
     }
@@ -243,7 +243,7 @@ public class DetailActivity extends AppCompatActivity implements OnClickListener
         } catch (NumberFormatException ae) {
             Log.e("Reverse Calculate", "reverseCalculate: Conversion error", ae);
 
-            answer = "Conversion error";
+            answer = "Enter an amount";
             return answer;
         }
     }

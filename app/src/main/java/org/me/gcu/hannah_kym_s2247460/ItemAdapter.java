@@ -90,7 +90,6 @@ public class ItemAdapter extends ArrayAdapter<Item> {
                 break;
             case "WEAK":
                 itemLayout.setBackgroundColor(Color.parseColor("#ff0000"));
-
                 break;
         }
 

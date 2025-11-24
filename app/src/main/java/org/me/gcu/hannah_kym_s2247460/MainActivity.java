@@ -22,6 +22,7 @@ import android.os.Handler;
 import android.os.StrictMode;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewTreeObserver;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
@@ -78,10 +79,14 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
     private Fragment searchRatesFragment;
     private Fragment fr;
 
+    // Data Status
+    public Boolean dataReady = false;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         setTheme(R.style.Theme_CW_currency);
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
@@ -98,6 +103,24 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
         // https://stackoverflow.com/questions/18953632/how-to-set-image-from-url-for-imageview
         StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();
         StrictMode.setThreadPolicy(policy);
+
+        // Set up an OnPreDrawListener to the root view.
+        final View content = findViewById(android.R.id.content);
+        content.getViewTreeObserver().addOnPreDrawListener(
+                new ViewTreeObserver.OnPreDrawListener() {
+                    @Override
+                    public boolean onPreDraw() {
+                        // Check whether the initial data is ready.
+                        if (dataReady == true) {
+                            // The content is ready. Start drawing.
+                            content.getViewTreeObserver().removeOnPreDrawListener(this);
+                            return true;
+                        } else {
+                            // The content isn't ready. Suspend.
+                            return false;
+                        }
+                    }
+                });
 
         Log.d(ONCREATE, "On Create Finished");
     }
@@ -177,12 +200,15 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
                 listData.add(item.getDestinationLongName() + " (" + item.getDestinationCode() + ") - 1 GBP = " + item.getExchangeRate().toString() + " " + item.getDestinationCode());
             }
 
+            dataReady = true;
+
             mHandler.post(new Runnable() {
                 @Override
                 public void run() {
                     Log.d("mHandler", "mHandler started to handle the UI");
 
                     spinner.setVisibility(View.GONE); //hide the spinner when the task is done
+
 
                     // Set up the list view - https://www.geeksforgeeks.org/android/android-listview-in-java-with-example/
                     listView = findViewById(R.id.listViewSearchData);

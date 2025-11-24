@@ -19,7 +19,7 @@
         <!-- Background colour -->
         <item name="android:windowSplashScreenBackground">#FFFFFF</item>
         <!-- App Logo -->
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/bitcoin</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/applogo</item>
         <!-- Animation Duration -->
         <item name="android:windowSplashScreenAnimationDuration">500</item>
         <!-- Optional: Remove Status Bar until Transition -->

@@ -17,6 +17,9 @@
 
 package org.me.gcu.hannah_kym_s2247460;
 
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.StrictMode;
@@ -35,9 +38,13 @@ import android.content.Intent;
 import android.app.Fragment;
 import android.app.FragmentManager;
 import android.app.FragmentTransaction;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.coordinatorlayout.widget.CoordinatorLayout;
+
+import com.google.android.material.snackbar.Snackbar;
 
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
@@ -87,6 +94,9 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
     private HashSet<String> pubDates = new HashSet<String>();
     private TextView pubDateText;
 
+    // snackbar
+    private CoordinatorLayout layout;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -101,9 +111,16 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 
         setupFragments();
 
-        spinner.setVisibility(View.VISIBLE); //show the spinner when the task starts
+        if (isConnectedToInternet()){
+            spinner.setVisibility(View.VISIBLE); //show the spinner when the task starts
+            startSearchThread();
+        } else {
+            dataReady = true;
+            // https://anna-scott.medium.com/clickable-listview-items-with-clickable-buttons-e52fa6030d36
+            Intent intent = new Intent(MainActivity.this, NoConnection.class);
+            startActivity(intent);
 
-        startSearchThread();
+        }
 
         // https://stackoverflow.com/questions/18953632/how-to-set-image-from-url-for-imageview
         StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();
@@ -444,5 +461,28 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 
         }
     }
+
+    // Source - https://stackoverflow.com/a
+// Posted by Vikalp Patel, modified by community. See post 'Timeline' for change history
+// Retrieved 2025-11-25, License - CC BY-SA 3.0
+
+    public boolean isConnectedToInternet(){
+        ConnectivityManager connectivity = (ConnectivityManager)getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connectivity != null)
+        {
+            NetworkInfo[] info = connectivity.getAllNetworkInfo();
+            if (info != null)
+                for (int i = 0; i < info.length; i++)
+                    if (info[i].getState() == NetworkInfo.State.CONNECTED)
+                    {
+                        Log.d("CONNECTIVITY", "CONNECTED");
+                        return true;
+                    }
+
+        }
+        Log.d("CONNECTIVITY", "NOT CONNECTED");
+        return false;
+    }
+
 
 }

@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/my_detail_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/logoblue"
+        app:titleTextColor="@color/white"
+        android:elevation="4dp"
+        android:theme="@style/ThemeOverlay.AppCompat.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"/>
+
+    <!-- using ScrollView - https://www.geeksforgeeks.org/android/multiple-views-inside-a-scrollview-in-android/ -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/exchangeRateDetailsTextViewDetail"
+                android:text="Exchange Rate Details"
+                android:textStyle="bold"
+                android:padding="10dp"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"
+                android:textAlignment="center"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/exchangeRateTextViewDetail"
+                android:padding="10dp"
+                android:textSize="24sp"
+                android:layout_gravity="center_horizontal"
+                android:textAlignment="center"/>
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@android:color/darker_gray"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:padding="10dp"
+                android:layout_marginTop="10dp"
+                android:text="Currency Calculator"
+                android:layout_gravity="center_horizontal"
+                android:textAlignment="center"/>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_horizontal"
+                android:layout_gravity="center_horizontal">
+
+            <TextView
+                android:layout_width="550dp"
+                android:layout_height="wrap_content"
+                android:textSize="20dp"
+                android:padding="15dp"
+                android:layout_gravity="center_horizontal"
+                android:textAlignment="center"
+                android:text="This calculator converts amounts to and from GBP.  Just enter the amount you want to convert below."
+                android:textStyle="italic"
+                />
+
+                <EditText
+                    android:id="@+id/enterNumber"
+                    android:padding="20dp"
+                    android:inputType="numberDecimal"
+                    android:layout_width="150dp"
+                    android:layout_height="match_parent"
+                    android:textAlignment="center"
+                    android:hint="Amount" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_horizontal"
+                android:layout_gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/displayAnswerTitle"
+                android:layout_width="300dp"
+                android:layout_height="match_parent"
+                android:text="Result"
+                android:padding="10dp"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_gravity="center_horizontal"
+                android:textAlignment="center"/>
+
+            <TextView
+                android:id="@+id/displayAnswer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Enter an amount"
+                android:padding="10dp"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"
+                android:textAlignment="center" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_horizontal"
+                android:layout_gravity="center_horizontal">
+
+                <Button
+                    android:id="@+id/exchangeRateCalculatorButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="Exchange from GBP"
+                    android:padding="20dp"
+                    android:layout_marginRight="10dp"
+                    />
+
+                <Button
+                    android:id="@+id/exchangeRateReverseCalculatorButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="Exchange to GBP"
+                    android:padding="20dp"
+                    android:layout_marginLeft="10dp"/>
+
+            </LinearLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/relativeLayout1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom" >
+
+                <TextView
+                    android:id="@+id/pubDateTextViewDetail"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="bottom|center"
+                    android:gravity="bottom|center"
+                    android:textAlignment="center"
+                    android:padding="10dp"
+                    android:textSize="18sp"
+                    android:layout_alignParentBottom="true"/>
+
+            </RelativeLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

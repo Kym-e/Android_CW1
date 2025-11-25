@@ -57,7 +57,6 @@ import java.util.Set;
 public class MainActivity extends AppCompatActivity implements OnClickListener {
 
     private String result;
-    private String url1="";
     private String urlSource="https://www.fx-exchange.com/gbp/rss.xml";
     private ArrayList<Item> allItems;
     private ListView listView;
